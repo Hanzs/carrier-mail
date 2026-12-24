@@ -26,5 +26,6 @@ jobs:
           n8n() { docker run --rm -v "$PWD/data:/home/node/.n8n" -v "$PWD/dist:/work:ro" -e N8N_DIAGNOSTICS_ENABLED=false docker.n8n.io/n8nio/n8n:latest "$@"; }
           n8n import:workflow --input=/work/n8n-workflow.json
           n8n execute --id=carrierMailDemo1 --rawOutput > out.txt || { tail -40 out.txt; exit 1; }
-          for expected in '"pickup_ready"' '"482 913"' '"returned"'; do grep -q "$expected" out.txt || { echo "missing $expected"; tail -c 3000 out.txt; exit 1; }; done
+          for expected in 'Packeta: ready for pickup' 'Code: 482 913' 'Until: 2027-01-02 18:00' 'InPost: look at this one (returned)' 'DPD: I do not know this e-mail yet'; do grep -qF "$expected" out.txt || { echo "missing $expected"; tail -c 3000 out.txt; exit 1; }; done
+          if grep -qE 'Parcel: (ready|look|I do not)|GLS: (ready|look|I do not)' out.txt; then echo "a quiet e-mail sent a message"; exit 1; fi
           echo "The workflow runs in n8n $(n8n --version)" | tee -a "$GITHUB_STEP_SUMMARY"
