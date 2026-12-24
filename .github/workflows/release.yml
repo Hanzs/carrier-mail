@@ -1,0 +1,20 @@
+name: release files
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npm run typecheck && npm test && npm run build && npm run check:bundle
+      - run: gh release upload "$TAG" dist/carrier-mail.js dist/n8n-workflow.json --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
