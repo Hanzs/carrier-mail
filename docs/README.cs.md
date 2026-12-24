@@ -11,6 +11,12 @@ Zkouška 24. 12. 2026: ze 149 skutečných e-mailů, které nesloužily k laděn
 
 Použití, seznam stavů a omezení jsou v [anglickém README](../README.md).
 
+**[Vyzkoušej ji v prohlížeči](https://hanzs.github.io/carrier-mail/)**, vložený e-mail zůstane jen v něm.
+
+## Použití v n8n
+
+Z [posledního vydání](https://github.com/Hanzs/carrier-mail/releases/latest) stáhni `n8n-workflow.json`, v n8n ho importuj a spusť. Potom nahraď ukázkové e-maily svým spouštěčem IMAP nebo Gmail.
+
 ## Použití v Make.com
 
 1. Spusť `npm install` a `npm run build`.
