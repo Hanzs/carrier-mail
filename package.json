@@ -5,7 +5,7 @@
   "keywords": ["parcel", "tracking", "shipping", "email-parser", "packeta", "zasilkovna", "foxpost", "dpd", "ecommerce", "make", "n8n"],
   "license": "MIT",
   "author": "Hanzs",
-  "homepage": "https://github.com/Hanzs/carrier-mail#readme",
+  "homepage": "https://hanzs.github.io/carrier-mail/",
   "repository": { "type": "git", "url": "git+https://github.com/Hanzs/carrier-mail.git" },
   "bugs": "https://github.com/Hanzs/carrier-mail/issues",
   "type": "module",
@@ -17,7 +17,7 @@
   "scripts": {
     "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc --noEmit",
-    "build": "tsc && node scripts/bundle.mjs",
+    "build": "tsc && node scripts/bundle.mjs && node scripts/n8n.mjs",
     "check:bundle": "node test/bundle.check.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run check:bundle"
   },

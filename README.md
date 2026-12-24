@@ -7,7 +7,7 @@ Reads parcel e-mails from Central European carriers and tells you what happened:
 - **Every value comes with evidence,** the exact line it was read from.
 - **It says when it is not sure.** Two different pickup codes give no code and a warning, not a guess.
 
-[Česky](docs/README.cs.md)
+**[Try it in your browser](https://hanzs.github.io/carrier-mail/)**. What you paste stays in the browser tab. · [Česky](docs/README.cs.md)
 
 ## Example
 
@@ -44,7 +44,11 @@ npm install
 npm run build
 ```
 
-`dist/carrier-mail.js` is one plain file for places without npm: the Code module in Make.com, n8n or Google Apps Script. Paste it in and call `CarrierMail.parseShipmentEmail(…)`. It contains no double curly brackets, because Make.com would treat them as its own expressions.
+### Make.com, n8n and Google Apps Script
+
+`dist/carrier-mail.js` is one plain file for places without npm. Paste it into a Code module and call `CarrierMail.parseShipmentEmail(…)`. You can also download it from the [latest release](https://github.com/Hanzs/carrier-mail/releases/latest).
+
+For n8n there is a ready workflow, `n8n-workflow.json`, in the same release. Import it, press Execute and replace the example e-mails with your IMAP or Gmail trigger. A test runs it in a real n8n after every change of the code.
 
 ## Result
 
