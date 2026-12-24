@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 const outfile = "dist/carrier-mail.js";
 await build({
   // Plain assignments instead of exports: n8n blocks Object.defineProperty, which esbuild uses for exports.
-  stdin: { contents: 'import { parseShipmentEmail, validS10 } from "./src/index.ts";\nCarrierMail.parseShipmentEmail = parseShipmentEmail;\nCarrierMail.validS10 = validS10;', resolveDir: ".", loader: "ts" },
+  stdin: { contents: 'import { parseShipmentEmail, sentencesOf, validS10 } from "./src/index.ts";\nCarrierMail.parseShipmentEmail = parseShipmentEmail;\nCarrierMail.sentencesOf = sentencesOf;\nCarrierMail.validS10 = validS10;', resolveDir: ".", loader: "ts" },
   outfile, bundle: true, format: "iife", target: "es2020", charset: "utf8", legalComments: "none",
   banner: { js: "// carrier-mail, MIT licence\nvar CarrierMail = {};" },
 });
