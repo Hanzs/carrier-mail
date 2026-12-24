@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["site/**", "src/**", "rules/**", "carriers/**", "scripts/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "src/**", "rules/**", "carriers/**", "sentences/**", "fixtures/**", "scripts/**", ".github/workflows/pages.yml"]
 permissions:
   contents: read
   pages: write
@@ -23,8 +23,7 @@ jobs:
         with:
           node-version: 24
       - run: npm install
-      - run: npm run build
-      - run: mkdir _site && cp site/* dist/carrier-mail.js _site/
+      - run: npm run site
       - uses: actions/upload-pages-artifact@v3
       - id: deploy
         uses: actions/deploy-pages@v4

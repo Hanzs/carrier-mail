@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["src/**", "scripts/**", ".github/workflows/n8n.yml"]
+    paths: ["src/**", "scripts/bundle.mjs", "scripts/n8n.mjs", ".github/workflows/n8n.yml"]
 permissions:
   contents: read
 jobs:
