@@ -2,6 +2,8 @@
 
 The most useful help is a sentence the library does not know yet. You can write in Czech, Slovak, Polish, Hungarian or English.
 
+**The fastest way is [the page](https://hanzs.github.io/carrier-mail/#teach).** Paste the e-mail, mark the words, say what they mean. The page removes numbers and addresses, checks the sentence against all known e-mails and opens GitHub with the finished file. No installation, no programming.
+
 ## Never post a real e-mail
 
 A tracking number or a pickup code leads to a real person. Before you share anything, replace:
@@ -11,12 +13,29 @@ A tracking number or a pickup code leads to a real person. Before you share anyt
 
 Send one short sentence, not the whole e-mail. The complete text belongs to the carrier. A test checks the repository for numbers that do not look invented.
 
-## Add a phrase
+## Working on GitHub without installing anything
 
-1. Open `rules/<language>.json` and find the event.
-2. Add the phrase. Case and accents do not matter.
-3. Add an invented e-mail to `fixtures/` with the result you expect.
-4. Run `npm test`.
+Make your own copy first: **Fork**, then **Create fork**. Add or edit files in your copy, commit them, and then **Contribute**, **Open pull request**. The button "Fork this repository", which GitHub shows when you edit a file here directly, has been failing since autumn 2026.
+
+## Add a sentence by hand
+
+One sentence is one new file in `sentences/<language>/`. The name of the file is up to you:
+
+```json
+{
+  "event": "pickup_ready",
+  "phrase": "prodloužili dobu uložení",
+  "example": "Prodloužili dobu uložení vašeho balíku na výdejním místě.",
+  "by": "your-github-name"
+}
+```
+
+- `event` is one of the [statuses](README.md#result).
+- `phrase` is what the library looks for. Case and accents do not matter.
+- `example` is an invented sentence with the phrase. It is the test at the same time.
+- `by` puts your name on [the page](https://hanzs.github.io/carrier-mail/). You can leave it out. `carrier` is an optional note about who writes it.
+
+`npm test` checks it, and GitHub does the same in your pull request.
 
 | You write | It finds |
 | --- | --- |
@@ -28,15 +47,23 @@ Send one short sentence, not the whole e-mail. The complete text belongs to the 
 
 Prefer longer phrases. "Čeká na vyzvednutí" is safe, "čeká" is not.
 
-Two lists keep false alarms away: `ignore` for sentences that say nothing about the parcel ("this e-mail was sent automatically") and `conversation` for subjects of messages written by people.
+The original phrases are in `rules/<language>.json`. Two lists there keep false alarms away: `ignore` for sentences that say nothing about the parcel ("this e-mail was sent automatically") and `conversation` for subjects of messages written by people.
 
 ## Add a carrier
 
 1. Copy a file in `carriers/`, for example `gls.json`.
 2. Fill in the name, countries, aliases and sender domains.
 3. Add a number format only when you can say where it comes from, in `source`. Set `distinctive` to `true` only when the shape cannot be mistaken for an order number or a date.
-4. Register the file in `src/data.ts`.
-5. Add at least two e-mails to `fixtures/`.
+4. Add `by` with your GitHub name if you want a stamp for it.
+5. Add two invented e-mails to a file in `fixtures/`. If you do not know how, send the carrier alone and we will add them together.
+
+## Correct a translation
+
+The texts of the page are in `site/lang/<language>.json`. The Slovak, Polish and Hungarian ones were written with AI and no native speaker has read them yet, so corrections are very welcome. Writing them into an issue is enough.
+
+## What happens next
+
+A pull request with one sentence is perfect. It is read by a person, usually within a few days, and the sentence is on the page a minute after it is merged.
 
 ## Development
 
@@ -47,6 +74,7 @@ npm install
 npm test
 npm run typecheck
 npm run build && npm run check:bundle
+npm run site   # the page, in _site/
 ```
 
 If you used AI for a change, say so in the pull request and check the result yourself. The phrases must be ones that carriers really use.

@@ -9,6 +9,14 @@ Reads parcel e-mails from Central European carriers and tells you what happened:
 
 **[Try it in your browser](https://hanzs.github.io/carrier-mail/)**. What you paste stays in the browser tab. · [Česky](docs/README.cs.md)
 
+## Your carrier writes something else?
+
+Then teach it. Open [the same page](https://hanzs.github.io/carrier-mail/#teach), paste the e-mail, mark the words that say what happened and send them. You do not need to program. The page removes numbers and addresses, checks that nothing else breaks and prepares the file for GitHub.
+
+Everyone who adds a sentence gets a stamp with their name:
+
+[![Stamps of the people who added a sentence](https://hanzs.github.io/carrier-mail/stamps.svg)](https://hanzs.github.io/carrier-mail/#teach)
+
 ## Example
 
 ```js
@@ -49,6 +57,18 @@ npm run build
 `dist/carrier-mail.js` is one plain file for places without npm. Paste it into a Code module and call `CarrierMail.parseShipmentEmail(…)`. You can also download it from the [latest release](https://github.com/Hanzs/carrier-mail/releases/latest).
 
 For n8n there is a ready workflow, `n8n-workflow.json`, in the same release. Import it, press Execute and replace the example e-mails with your IMAP or Gmail trigger. A test runs it in a real n8n after every change of the code.
+
+## Your own phrases
+
+A shop with its own wording does not have to wait for anyone:
+
+```js
+parseShipmentEmail(email, {
+  sentences: [{ language: "en", event: "pickup_ready", phrase: "parcel ... at our counter" }],
+});
+```
+
+`sentencesOf(email)` returns the sentences of an e-mail, which helps to find the one that is not known.
 
 ## Result
 
@@ -94,7 +114,7 @@ Only the Packeta and the international postal formats are documented. The others
 
 ## Help wanted
 
-You do not need to program. Phrases and carriers are small JSON files, see [CONTRIBUTING.md](CONTRIBUTING.md). These are missing the most:
+One sentence is one small file, one carrier too. The fastest way is [the page](https://hanzs.github.io/carrier-mail/#teach), everything else is in [CONTRIBUTING.md](CONTRIBUTING.md). These are missing the most:
 
 - Slovenská pošta, Magyar Posta, Poczta Polska and ORLEN Paczka
 - Number formats of DHL

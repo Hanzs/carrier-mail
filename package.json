@@ -15,9 +15,11 @@
   "files": ["dist", "README.md", "LICENSE"],
   "sideEffects": false,
   "scripts": {
-    "test": "node --test \"test/*.test.ts\"",
-    "typecheck": "tsc --noEmit",
-    "build": "tsc && node scripts/bundle.mjs && node scripts/n8n.mjs",
+    "data": "node scripts/data.mjs",
+    "test": "npm run -s data && node --test \"test/*.test.ts\"",
+    "typecheck": "npm run -s data && tsc --noEmit",
+    "build": "npm run -s data && tsc && node scripts/bundle.mjs && node scripts/n8n.mjs",
+    "site": "npm run -s build && node scripts/site.mjs",
     "check:bundle": "node test/bundle.check.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run check:bundle"
   },

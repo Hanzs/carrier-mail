@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- The page speaks five languages and lets anyone teach it a sentence, without programming
+- One sentence is one file in `sentences/`, a new carrier is one file in `carriers/`
+- People who add a sentence get a stamp on the page
+- `parseShipmentEmail(email, { sentences })` for your own phrases, `sentencesOf(email)` to find the unknown ones
+- Fix: a number that fits several carriers no longer gets the first one of them, only the sender decides
+
 ## 0.1.0 (24 December 2026)
 
 - 13 statuses in Czech, Slovak, Polish, Hungarian and English
