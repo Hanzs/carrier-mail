@@ -1,0 +1,68 @@
+/* The result looks like a shipping label: black rules, heavy grotesque, nothing else. The only colour is the highlighter. */
+:root {
+  --table: #c9d6df;
+  --ink: #000;
+  --label: #fff;
+  --marker: #ffe838;
+  --marker-on: #ffb300;
+  --quiet: #3d4a53;
+  --alarm: #c4001a;
+  --rule: 3px solid var(--ink);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: clamp(1rem, 4vw, 3rem); background: var(--table); color: var(--ink); font: 1.0625rem/1.5 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; }
+header, main, footer { max-width: 72rem; margin-inline: auto; }
+h1 { margin: 0 0 .5rem; font-size: clamp(1.9rem, 5vw, 3.4rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; }
+h2 { margin: 0 0 .25rem; font-size: 1.35rem; letter-spacing: -.015em; }
+header p { max-width: 38rem; margin: 0 0 .5rem; }
+.private { color: var(--quiet); }
+
+main { display: grid; gap: 1.5rem; margin-block: 2rem; }
+@media (min-width: 56rem) {
+  main { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: 3rem; align-items: start; }
+  .label { position: sticky; top: 1.5rem; }
+}
+
+.mail { display: grid; gap: .35rem; }
+.mail label { margin-top: .5rem; font-weight: 700; }
+input, textarea, #marks { width: 100%; padding: .6rem .75rem; border: 1px solid #5d6d78; border-radius: 0; font: inherit; }
+input { background: #fff; color: inherit; }
+.paper { position: relative; background: #fff; }
+textarea { position: relative; display: block; min-height: 14rem; background: transparent; color: inherit; resize: vertical; }
+@media (min-width: 56rem) { textarea { min-height: 24rem; } }
+#marks { position: absolute; inset: 0; overflow: hidden; border-color: transparent; color: transparent; white-space: pre-wrap; overflow-wrap: break-word; }
+mark { background: var(--marker); color: transparent; }
+mark.on { background: var(--marker-on); }
+
+.samples { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.samples span { margin-right: .25rem; }
+.samples button, #clear { min-height: 2.5rem; padding: .3rem .8rem; border: 1px solid var(--ink); border-radius: 2rem; background: none; color: inherit; font: inherit; cursor: pointer; }
+.samples button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+#clear { justify-self: start; margin-top: .5rem; }
+
+.label { background: var(--label); border: var(--rule); }
+.cell { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; min-height: 4.6rem; padding: .55rem .8rem .7rem; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cell span { display: block; font-size: .9rem; color: var(--quiet); }
+.cell b { display: block; font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.cell:disabled { cursor: default; }
+.cell.none b { color: #5d6b74; font-weight: 400; }
+.cell[aria-pressed="true"] { background: var(--marker-on); }
+.cell[aria-pressed="true"] span { color: inherit; }
+.label > * + * { border-top: var(--rule); }
+.row { display: grid; grid-template-columns: 1fr 1fr; }
+.row .cell + .cell { border-left: var(--rule); }
+.status .cell { min-height: 7rem; }
+#status { font-size: clamp(2rem, 7vw, 2.9rem); line-height: 1; letter-spacing: -.035em; font-weight: 800; }
+#status-code { margin-top: .4rem; }
+#confidence { padding: 0 .8rem .7rem; }
+#code, #tracking { font-variant-numeric: tabular-nums; font-size: 1.5rem; }
+#note { margin: 0; padding: .7rem .8rem; color: var(--alarm); font-weight: 700; }
+details { padding: .7rem .8rem; }
+summary { cursor: pointer; }
+pre { max-height: 22rem; margin: .5rem 0 0; overflow: auto; font: .85rem/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+footer { padding-top: 1.5rem; border-top: var(--rule); }
+footer p { margin: 0 0 .5rem; max-width: 38rem; }
+footer a { display: inline-block; margin-right: 1.25rem; padding-block: .4rem; color: inherit; font-weight: 700; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #0050c8; outline-offset: 2px; }

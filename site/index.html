@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>carrier-mail: try it with a parcel e-mail</title>
+<meta name="description" content="Paste an e-mail from a parcel carrier and see the status, tracking number, pickup code and deadline. Everything stays in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff'/%3E%3Cpath d='M1 1h14v14H1zM1 6h14M9 6v9' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>What does this parcel e-mail say?</h1>
+  <p>Paste an e-mail from a carrier. The label fills in what the e-mail says, and the yellow lines show where it says so.</p>
+  <p class="private">What you paste stays in this browser tab. This page is not allowed to send anything.</p>
+</header>
+
+<main>
+  <section class="mail" aria-label="E-mail">
+    <div class="samples" role="group" aria-label="Invented examples">
+      <span>Examples</span>
+      <button type="button" data-sample="cs">Čeština</button>
+      <button type="button" data-sample="sk">Slovenčina</button>
+      <button type="button" data-sample="pl">Polski</button>
+      <button type="button" data-sample="hu">Magyar</button>
+      <button type="button" data-sample="en">English</button>
+    </div>
+    <label for="from">From</label>
+    <input id="from" autocomplete="off" spellcheck="false" placeholder="Packeta &lt;info@packeta.com&gt;">
+    <label for="subject">Subject</label>
+    <input id="subject" autocomplete="off" spellcheck="false">
+    <label for="text">Text</label>
+    <div class="paper">
+      <div id="marks" aria-hidden="true"></div>
+      <textarea id="text" rows="8" autocomplete="off" spellcheck="false"></textarea>
+    </div>
+    <button type="button" id="clear">Clear</button>
+  </section>
+
+  <section class="label" aria-label="What the e-mail says" aria-live="polite">
+    <div class="status">
+      <button type="button" class="cell" data-field="event"><b id="status"></b><span id="status-code"></span></button>
+      <div id="confidence"></div>
+    </div>
+    <div class="row">
+      <button type="button" class="cell" data-field="carrier"><span>Carrier</span><b id="carrier"></b></button>
+      <button type="button" class="cell" data-field="code"><span>Pickup code</span><b id="code"></b></button>
+    </div>
+    <button type="button" class="cell" data-field="tracking"><span>Tracking number</span><b id="tracking"></b></button>
+    <div class="row">
+      <button type="button" class="cell" data-field="deadline"><span>Collect by</span><b id="deadline"></b></button>
+      <button type="button" class="cell" data-field="point"><span>Pickup point</span><b id="point"></b></button>
+    </div>
+    <p id="note" hidden></p>
+    <details>
+      <summary>Result as JSON</summary>
+      <pre id="json"></pre>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <h2>Is a sentence missing?</h2>
+  <p>Carriers change their wording all the time. You can add a sentence or a carrier without programming.</p>
+  <p><a href="https://github.com/Hanzs/carrier-mail/issues/new?template=phrase.yml">Report a sentence</a> <a href="https://github.com/Hanzs/carrier-mail/contribute">Pick a first task</a> <a href="https://github.com/Hanzs/carrier-mail">Source code</a></p>
+</footer>
+<script src="carrier-mail.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
