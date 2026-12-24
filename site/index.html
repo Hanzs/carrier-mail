@@ -1,71 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>carrier-mail: try it with a parcel e-mail</title>
-<meta name="description" content="Paste an e-mail from a parcel carrier and see the status, tracking number, pickup code and deadline. Everything stays in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{h1}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="https://hanzs.github.io/carrier-mail/share.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://hanzs.github.io/carrier-mail/{{path}}">
+{{alternates}}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff'/%3E%3Cpath d='M1 1h14v14H1zM1 6h14M9 6v9' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{{base}}style.css">
 </head>
 <body>
+<nav aria-label="{{languages}}">{{switch}}</nav>
 <header>
-  <h1>What does this parcel e-mail say?</h1>
-  <p>Paste an e-mail from a carrier. The label fills in what the e-mail says, and the yellow lines show where it says so.</p>
-  <p class="private">What you paste stays in this browser tab. This page is not allowed to send anything.</p>
+  <h1>{{h1}}</h1>
+  <p>{{intro}}</p>
+  <p class="quiet">{{private}}</p>
 </header>
 
 <main>
-  <section class="mail" aria-label="E-mail">
-    <div class="samples" role="group" aria-label="Invented examples">
-      <span>Examples</span>
-      <button type="button" data-sample="cs">Čeština</button>
-      <button type="button" data-sample="sk">Slovenčina</button>
-      <button type="button" data-sample="pl">Polski</button>
-      <button type="button" data-sample="hu">Magyar</button>
-      <button type="button" data-sample="en">English</button>
+  <section class="mail" aria-label="{{mail}}">
+    <div class="samples" role="group" aria-label="{{examples}}">
+      <span>{{examples}}</span>
+      <button type="button" data-sample="cs" lang="cs">Čeština</button>
+      <button type="button" data-sample="sk" lang="sk">Slovenčina</button>
+      <button type="button" data-sample="pl" lang="pl">Polski</button>
+      <button type="button" data-sample="hu" lang="hu">Magyar</button>
+      <button type="button" data-sample="en" lang="en">English</button>
     </div>
-    <label for="from">From</label>
-    <input id="from" autocomplete="off" spellcheck="false" placeholder="Packeta &lt;info@packeta.com&gt;">
-    <label for="subject">Subject</label>
+    <label for="from">{{from}}</label>
+    <input id="from" autocomplete="off" spellcheck="false">
+    <label for="subject">{{subject}}</label>
     <input id="subject" autocomplete="off" spellcheck="false">
-    <label for="text">Text</label>
+    <label for="text">{{text}}</label>
     <div class="paper">
       <div id="marks" aria-hidden="true"></div>
       <textarea id="text" rows="8" autocomplete="off" spellcheck="false"></textarea>
     </div>
-    <button type="button" id="clear">Clear</button>
+    <button type="button" id="clear" class="plain">{{clear}}</button>
   </section>
 
-  <section class="label" aria-label="What the e-mail says" aria-live="polite">
+  <section class="label" aria-label="{{result}}">
     <div class="status">
       <button type="button" class="cell" data-field="event"><b id="status"></b><span id="status-code"></span></button>
+      <div id="label-stamp"></div>
       <div id="confidence"></div>
     </div>
     <div class="row">
-      <button type="button" class="cell" data-field="carrier"><span>Carrier</span><b id="carrier"></b></button>
-      <button type="button" class="cell" data-field="code"><span>Pickup code</span><b id="code"></b></button>
+      <button type="button" class="cell" data-field="carrier"><span>{{carrier}}</span><b id="carrier"></b></button>
+      <button type="button" class="cell" data-field="code"><span>{{code}}</span><b id="code"></b></button>
     </div>
-    <button type="button" class="cell" data-field="tracking"><span>Tracking number</span><b id="tracking"></b></button>
+    <button type="button" class="cell" data-field="tracking"><span>{{tracking}}</span><b id="tracking"></b></button>
     <div class="row">
-      <button type="button" class="cell" data-field="deadline"><span>Collect by</span><b id="deadline"></b></button>
-      <button type="button" class="cell" data-field="point"><span>Pickup point</span><b id="point"></b></button>
+      <button type="button" class="cell" data-field="deadline"><span>{{deadline}}</span><b id="deadline"></b></button>
+      <button type="button" class="cell" data-field="point"><span>{{point}}</span><b id="point"></b></button>
     </div>
     <p id="note" hidden></p>
+    <p class="teach-link"><a href="#teach">{{teach_open}}</a></p>
     <details>
-      <summary>Result as JSON</summary>
+      <summary>{{json}}</summary>
       <pre id="json"></pre>
     </details>
   </section>
 </main>
 
+<section id="teach" tabindex="-1" aria-labelledby="teach-title">
+  <h2 id="teach-title">{{teach_title}}</h2>
+  <p>{{teach_intro}}</p>
+  <p id="teach-empty" class="quiet">{{teach_empty}}</p>
+  <ol id="steps" hidden>
+    <li>
+      <h3 id="h-line">{{step_line}}</h3>
+      <div id="lines" role="radiogroup" aria-labelledby="h-line"></div>
+    </li>
+    <li id="step-words" hidden>
+      <h3 id="h-words">{{step_words}}</h3>
+      <p class="quiet">{{step_words_hint}}</p>
+      <div id="words" role="group" aria-labelledby="h-words"></div>
+    </li>
+    <li id="step-meaning" hidden>
+      <h3><label for="meaning">{{step_meaning}}</label></h3>
+      <div class="pair">
+        <select id="meaning"></select>
+        <span><label for="language">{{sentence_language}}</label>
+        <select id="language"><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="pl">Polski</option><option value="hu">Magyar</option><option value="en">English</option></select></span>
+      </div>
+    </li>
+    <li id="step-private" hidden>
+      <h3><label for="example">{{step_private}}</label></h3>
+      <p class="quiet">{{step_private_hint}}</p>
+      <textarea id="example" rows="3" autocomplete="off" spellcheck="false"></textarea>
+      <p id="names" hidden></p>
+      <label class="check"><input type="checkbox" id="confirm"> {{confirm}}</label>
+    </li>
+    <li id="step-name" hidden>
+      <h3><label for="name">{{step_name}}</label></h3>
+      <p class="quiet">{{step_name_hint}} <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">{{no_account}}</a></p>
+      <div class="pair"><input id="name" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="39"><div id="your-stamp"></div></div>
+    </li>
+  </ol>
+  <div id="send" hidden>
+    <p id="verdict" role="status"></p>
+    <div id="ready" hidden>
+      <h3>{{file}}</h3>
+      <p id="file-path"></p>
+      <pre id="file"></pre>
+      <p class="quiet">{{send_hint}}</p>
+      <ol class="send">
+        <li><a id="fork" class="button" target="_blank" rel="noopener noreferrer" href="https://github.com/Hanzs/carrier-mail/fork">{{send_1}}</a><span>{{send_1_hint}}</span></li>
+        <li><a id="save" class="button" target="_blank" rel="noopener noreferrer">{{send_2}}</a><span>{{send_2_hint}}</span></li>
+        <li><a id="pull" class="button" target="_blank" rel="noopener noreferrer">{{send_3}}</a><span>{{send_3_hint}}</span></li>
+      </ol>
+      <p class="message"><a id="message" target="_blank" rel="noopener noreferrer">{{as_message}}</a> <span class="quiet">{{as_message_hint}}</span></p>
+    </div>
+  </div>
+</section>
+
 <footer>
-  <h2>Is a sentence missing?</h2>
-  <p>Carriers change their wording all the time. You can add a sentence or a carrier without programming.</p>
-  <p><a href="https://github.com/Hanzs/carrier-mail/issues/new?template=phrase.yml">Report a sentence</a> <a href="https://github.com/Hanzs/carrier-mail/contribute">Pick a first task</a> <a href="https://github.com/Hanzs/carrier-mail">Source code</a></p>
+  <h2>{{people}}</h2>
+  <p>{{people_hint}}</p>
+  <div id="people"></div>
+  <p class="links"><a href="https://github.com/Hanzs/carrier-mail/blob/main/CONTRIBUTING.md#add-a-carrier">{{add_carrier}}</a> <a href="https://github.com/Hanzs/carrier-mail/issues/new?title=Correct%20a%20text%20on%20the%20page%20%28{{lang}}%29">{{fix_language}}</a> <a href="https://github.com/Hanzs/carrier-mail">{{source}}</a></p>
 </footer>
-<script src="carrier-mail.js"></script>
-<script src="app.js"></script>
+<script type="application/json" id="strings">{{strings}}</script>
+<script src="{{base}}carrier-mail.js"></script>
+<script src="{{base}}known.js"></script>
+<script src="{{base}}contribute.js"></script>
+<script src="{{base}}stamp.js"></script>
+<script src="{{base}}app.js"></script>
 </body>
 </html>
