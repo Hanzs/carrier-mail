@@ -4,7 +4,7 @@ labels: [phrase]
 body:
   - type: markdown
     attributes:
-      value: "**Do not paste a real e-mail.** Send one sentence and replace the tracking number, code and names."
+      value: "**Faster, and with your name on it:** [teach the page yourself](https://hanzs.github.io/carrier-mail/#teach). It takes a few clicks and no programming.\n\n**Do not paste a real e-mail.** Send one sentence and replace the tracking number, code and names."
   - type: input
     id: carrier
     attributes: { label: Carrier, placeholder: Packeta }
