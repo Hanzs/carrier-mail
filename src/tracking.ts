@@ -58,8 +58,10 @@ export function findTrackingNumbers(lines: string[], labels: Phrase[], carriers:
       const next = lines[index + 1];
       const hit = inline ?? (label.end === tokens.length && next ? labelled(next, 0) : null);
       if (!hit || [...found.keys()].some((known) => known.includes(hit) || hit.includes(known))) continue;
-      const format = formats.find((f) => fits(hit, f));
-      add({ value: hit, carrier: format?.carrier ?? null, basis: "label", evidence: inline ? line : `${line}\n${next}` });
+      // Several carriers may use the same shape. Then only the sender can tell which one it is.
+      const possible = new Set(formats.filter((f) => fits(hit, f)).map((f) => f.carrier));
+      const carrier = sender && possible.has(sender.id) ? sender.id : possible.size === 1 ? [...possible][0]! : null;
+      add({ value: hit, carrier, basis: "label", evidence: inline ? line : `${line}\n${next}` });
     }
   });
   return [...found.values()];

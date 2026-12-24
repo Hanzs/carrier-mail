@@ -1,6 +1,6 @@
 import { compile, findAll, type Match, type Phrase } from "./phrases.ts";
 import { sentences, tokenize } from "./text.ts";
-import type { EventEvidence, Language, LanguageRules, ShipmentEmail, ShipmentEvent } from "./types.ts";
+import type { EventEvidence, Language, LanguageRules, Sentence, ShipmentEmail, ShipmentEvent } from "./types.ts";
 
 type KnownEvent = Exclude<ShipmentEvent, "unknown">;
 
@@ -34,7 +34,9 @@ export interface CompiledRules {
   events: { event: KnownEvent; phrases: Phrase[] }[];
 }
 
-export function compileRules(rules: LanguageRules): CompiledRules {
+export function compileRules(rules: LanguageRules, sentences: Sentence[] = []): CompiledRules {
+  const added = sentences.filter((s) => s.language === rules.language);
+  const events = Object.keys(STAGE) as KnownEvent[];
   return {
     language: rules.language,
     words: rules.words.map(compile),
@@ -42,7 +44,13 @@ export function compileRules(rules: LanguageRules): CompiledRules {
     future: rules.future.map(compile),
     ignore: rules.ignore.map(compile),
     conversation: rules.conversation.map(compile),
-    events: Object.entries(rules.events).map(([event, phrases]) => ({ event: event as KnownEvent, phrases: phrases.map(compile) })),
+    events: events.map((event) => ({
+      event,
+      phrases: [
+        ...(rules.events[event] ?? []).map(compile),
+        ...added.filter((s) => s.event === event).map((s) => ({ ...compile(s.phrase), ...(s.by && { by: s.by }) })),
+      ],
+    })),
   };
 }
 
@@ -55,7 +63,7 @@ function inSentence(text: string, source: "subject" | "body", rules: CompiledRul
     const future = findAll(tokens, rule.future).map((m) => m.start);
     return rule.events.flatMap(({ event, phrases }) =>
       findAll(tokens, phrases).map((m) => ({
-        event, start: m.start, end: m.end, language: rule.language,
+        event, start: m.start, end: m.end, language: rule.language, by: m.phrase.by,
         hypothetical: conditions.some((at) => at < m.start || inGap(m, at)) || future.some((at) => (at < m.start && m.start - at <= 6) || inGap(m, at)),
       })),
     );
@@ -68,7 +76,7 @@ function inSentence(text: string, source: "subject" | "body", rules: CompiledRul
     const key = hit.event;
     const before = unique.get(key);
     if (before && (!before.hypothetical || hit.hypothetical)) continue;
-    unique.set(key, { event: hit.event, text, source, language: hit.language, hypothetical: hit.hypothetical });
+    unique.set(key, { event: hit.event, text, source, language: hit.language, hypothetical: hit.hypothetical, ...(hit.by && { addedBy: hit.by }) });
   }
   return [...unique.values()];
 }

@@ -35,6 +35,27 @@ export interface EventEvidence {
   language: Language;
   /** True for "if you do not collect it, we will return it". Never decides the result. */
   hypothetical: boolean;
+  /** GitHub name of the person who added the phrase. Missing for the original ones. */
+  addedBy?: string;
+}
+
+/** One phrase. In sentences/<language>/*.json the folder gives the language and `example` is its test. */
+export interface Sentence {
+  language: Language;
+  event: Exclude<ShipmentEvent, "unknown">;
+  /** See src/phrases.ts for the syntax. */
+  phrase: string;
+  /** An invented sentence with the phrase. */
+  example?: string;
+  /** Who writes it, for example "GLS". Only a note. */
+  carrier?: string;
+  /** GitHub name of the person who added it. */
+  by?: string;
+}
+
+export interface Options {
+  /** Your own phrases, used together with the built-in ones. A phrase with a wrong syntax throws an error. */
+  sentences?: Sentence[];
 }
 
 export interface TrackingNumber {

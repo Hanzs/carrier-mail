@@ -20,6 +20,8 @@ type Part = { gap: true } | { gap: false; options: Word[] };
 
 export interface Phrase {
   source: string;
+  /** Who added it. */
+  by?: string;
   parts: Part[];
 }
 

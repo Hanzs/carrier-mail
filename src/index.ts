@@ -1,15 +1,15 @@
-import { carriers as carrierRules, languages } from "./data.ts";
-import { compileRules, decide, findEvents, isConversation, sortByLanguage } from "./events.ts";
+import { carriers as carrierRules, languages, sentences } from "./data.ts";
+import { compileRules, type CompiledRules, decide, findEvents, isConversation, sortByLanguage } from "./events.ts";
 import { findDeadline, findPickupCodes, findPickupPoint, type Labels } from "./extract.ts";
 import { compile } from "./phrases.ts";
-import { htmlToText, unwrap } from "./text.ts";
+import { htmlToText, sentences as split, unwrap } from "./text.ts";
 import { compileCarrier, findCarrier, findSender, findTrackingNumbers } from "./tracking.ts";
-import type { EmailInput, ShipmentEmail, Warning } from "./types.ts";
+import type { EmailInput, Options, Sentence, ShipmentEmail, Warning } from "./types.ts";
 
 export type * from "./types.ts";
 export { validS10 } from "./tracking.ts";
 
-const rules = languages.map(compileRules);
+const rules = languages.map((language) => compileRules(language, sentences));
 const carriers = carrierRules.map(compileCarrier);
 const trackingLabels = languages.flatMap((l) => l.labels.trackingNumber.map(compile));
 const otherLabels = languages.flatMap((l) => l.labels.otherNumber.map(compile));
@@ -21,17 +21,34 @@ const labels: Labels = {
   days: Object.assign({}, ...languages.map((l) => l.days)) as Record<string, number>,
 };
 
-/** Reads one carrier e-mail. Never throws on odd input and never sends anything anywhere. */
-export function parseShipmentEmail(email: EmailInput): ShipmentEmail {
-  const subject = (email.subject ?? "").replace(/\s+/g, " ").trim();
+const compiled = new WeakMap<Sentence[], CompiledRules[]>();
+function withOwn(own: Sentence[]): CompiledRules[] {
+  const known = compiled.get(own) ?? languages.map((language) => compileRules(language, [...sentences, ...own]));
+  compiled.set(own, known);
+  return known;
+}
+
+function readable(email: EmailInput): { subject: string; lines: string[] } {
   const body = (email.html ? htmlToText(email.html) : "") || unwrap(email.text ?? "");
-  const lines = body.split("\n").filter(Boolean);
+  return { subject: (email.subject ?? "").replace(/\s+/g, " ").trim(), lines: body.split("\n").filter(Boolean) };
+}
+
+/** The subject and the sentences of an e-mail, the way the library reads them. Helps to find the one it does not know. */
+export function sentencesOf(email: EmailInput): string[] {
+  const { subject, lines } = readable(email);
+  return [...(subject ? [subject] : []), ...lines.flatMap(split)];
+}
+
+/** Reads one carrier e-mail. Never throws on odd input and never sends anything anywhere. */
+export function parseShipmentEmail(email: EmailInput, options: Options = {}): ShipmentEmail {
+  const own = options.sentences?.length ? withOwn(options.sentences) : rules;
+  const { subject, lines } = readable(email);
   const all = subject ? [subject, ...lines] : lines;
   const received = email.receivedAt ? new Date(email.receivedAt) : null;
   const receivedAt = received && Number.isFinite(received.getTime()) ? received : null;
   const warnings: Warning[] = [];
 
-  const { language, rules: ordered } = sortByLanguage(all, rules);
+  const { language, rules: ordered } = sortByLanguage(all, own);
   const conversation = isConversation(subject, ordered);
   const evidence = conversation ? [] : findEvents(subject, lines, ordered);
   const { event, confidence, conflict } = decide(evidence);
