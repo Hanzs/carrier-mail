@@ -1,0 +1,281 @@
+{
+  "language": "sk",
+  "words": [
+    "zásielk*",
+    "sme",
+    "ste",
+    "sa",
+    "pre",
+    "prosím",
+    "vyzdvihn*",
+    "výdajn*",
+    "doručíme",
+    "prepravca",
+    "číslo",
+    "ďakujeme",
+    "vám",
+    "dobrý",
+    "alebo"
+  ],
+  "conditional": [
+    "ak",
+    "pokiaľ",
+    "keby",
+    "akonáhle",
+    "inak",
+    "v prípade",
+    "hneď ako",
+    "keď",
+    "kým",
+    "pokým",
+    "len čo",
+    "vo chvíli keď"
+  ],
+  "future": [
+    "bude",
+    "budú",
+    "budeme"
+  ],
+  "ignore": [
+    "mail bol|je ... odoslan~|generovan~|vygenerovan~",
+    "správa bola|je ... odoslan~|generovan~|vygenerovan~",
+    "informáci*|platb*|sum*|faktúr*|dobierk* ... odoslan~",
+    "dobierk* ... je na ceste",
+    "vrátený tovar",
+    "informáci*|platb* ... odoslali|zaslali",
+    "dobierk* vo výške"
+  ],
+  "conversation": [
+    "nová správa",
+    "novú správu",
+    "otázka týkajúca",
+    "problém s nákupom",
+    "váš problém",
+    "reklamáci*"
+  ],
+  "events": {
+    "label_created": [
+      "zásielk* bola zaregistrovaná",
+      "dostali sme údaje o zásielke",
+      "čakáme na odovzdanie|podanie zásielky",
+      "pripraven~ na odoslanie",
+      "čaká na odoslanie|kuriéra"
+    ],
+    "in_transit": [
+      "zásielk*|balík*|balíč*|objednávk* ... je na ceste",
+      "na ceste k vám",
+      "prevzali sme",
+      "sme ... prevzali",
+      "práve prevzali",
+      "bol*|bolo prevzat~ do|na prepravy|prepravu",
+      "prijat~ do|na prepravy|prepravu",
+      "vyzdvihli sme u odosielateľa",
+      "odovzdan~ kuriérovi|prepravcovi|dopravcovi",
+      "nám odovzdal*",
+      "bol*|bolo odoslan~",
+      "odoslali sme",
+      "sme ... odoslali",
+      "je v preprave",
+      "vám vezieme",
+      "už vezieme",
+      "zásielk* bola prevzat~",
+      "v preprave",
+      "vezieme vám|vašu|váš",
+      "prijali do|na prepravy|prepravu",
+      "odoslan~ z depa",
+      "prevzatie ... do|na prepravy|prepravu",
+      "prijali sme zásielku|balík|balíček",
+      "prijali sme vašu|váš zásielku|balík|balíček",
+      "zásielk*|balík*|balíč*|objednávk* odoslan~",
+      "na palube lietadla",
+      "čoskoro dorazí"
+    ],
+    "redirected": [
+      "bol*|bude presmerovan~",
+      "sme ... presmerovali",
+      "presmerovali sme",
+      "zmena výdajného miesta",
+      "nové výdajné miesto"
+    ],
+    "delivery_estimate": [
+      "doručíme|doručí|privezieme|privezie zajtra",
+      "zajtra ... doručíme|doručí|privezieme|privezie",
+      "predpokladan*|plánovan*|očakávan* doručenie",
+      "predpokladan*|plánovan*|očakávan* dátum|termín|čas doručenia",
+      "doručenie plánujeme na",
+      "vám doručíme vašu|váš"
+    ],
+    "out_for_delivery": [
+      "dnes ... doručíme|doručí|privezieme|privezie|dovezie",
+      "doručíme|doručí|privezieme|privezie ... dnes",
+      "bude ... dnes doručen~",
+      "je na rozvoze",
+      "odovzdan~ na doručenie",
+      "kuriér je na ceste",
+      "kuriér ... práve vezie",
+      "vydan~ na doručenie"
+    ],
+    "pickup_ready": [
+      "pripraven~ na|k vyzdvihnutie|výdaj|prevzatie|odber|vyzdvihnutiu",
+      "čaká ... na vyzdvihnutie",
+      "na vás čaká",
+      "čaká na vás",
+      "vás čaká balík|zásielka",
+      "môžete|môžeš si ... vyzdvihnúť",
+      "môžete|môžeš ... vyzdvihnúť",
+      "dorazil*|doručen~ na|do výdajné|výdajného|odberné|odberného|z|alzabox*|boxu",
+      "bol*|sme ... doručen~|doručili ... do|na výdajn*|odbern*|alzabox*|boxu|z",
+      "uložen~ na|v pošte|pobočke|výdajnom|boxe",
+      "vyzdvihnite si ju|ho|zásielku|balík",
+      "je ... na vyzdvihnutie na|v"
+    ],
+    "pickup_reminder": [
+      "nezabudnite|nezabudni ... vyzdvihnúť",
+      "pripomienk* ... nevyzdvihnut*",
+      "pripomien*|pripomín* ... vyzdvihnut*|vyzdvihnúť",
+      "pripomenutie ... vyzdvihnut*|nevyzdvihnut*",
+      "nevyzdvihnut* zásielk*|balík*|balíč*|objednávk*",
+      "stále|ešte ... čaká",
+      "čaká stále",
+      "stále ... nevyzdvihli",
+      "stále|ešte|dosiaľ|zatiaľ nebol*|nebolo vyzdvihnut~",
+      "zostáva ... na vyzdvihnutie",
+      "posledný deň ... vyzdvihn*",
+      "blíži sa koniec ... uložen~|odbernej",
+      "upozornenie na nevyzdvihnut*",
+      "posledný deň uloženia",
+      "posledná možnosť vyzdvihnutia|vyzdvihnúť",
+      "posledn* ... vyzdvihnuti*",
+      "dnes|zajtra končí|skončí ... doba",
+      "úložná doba ... blíži"
+    ],
+    "delivered": [
+      "bol*|bolo ... doručen~",
+      "sme ... doručili",
+      "doručili sme",
+      "zásielk*|balík*|balíč* doručen~",
+      "úspešne doručen~",
+      "bol*|bolo odovzdan~ príjemcovi",
+      "potvrdenie o doručení",
+      "potvrdzujeme doručenie"
+    ],
+    "picked_up": [
+      "bol*|bolo ... vyzdvihnut~",
+      "zásielk*|balík*|balíč* vyzdvihnut~",
+      "ste si ... vyzdvihli",
+      "úspešne vyzdvihnut~",
+      "ďakujeme za vyzdvihnutie"
+    ],
+    "delivery_failed": [
+      "nepodarilo sa ... doručiť|odovzdať",
+      "sa nepodarilo ... doručiť|odovzdať",
+      "nepodarilo ... doručiť|odovzdať",
+      "neúspešn* pokus o doručenie",
+      "neúspešn* doručenie",
+      "nezastihli sme",
+      "sme vás ... nezastihli",
+      "kuriér vás nezastihol",
+      "nebol*|nebolo doručen~",
+      "nemohli doručiť",
+      "nemohli sme ... doručiť"
+    ],
+    "returned": [
+      "vraciame|vracia|vrátili|vrátila|vráten~|odosielame|odoslali|zasielame ... odosielateľovi",
+      "vráten~ odosielateľovi",
+      "späť odosielateľovi",
+      "sa vrátila|vracia späť|k odosielateľovi"
+    ],
+    "damaged_or_lost": [
+      "bol*|bolo ... poškoden~",
+      "poškoden~ zásielk*|balík*|balíč*",
+      "došlo k poškodeniu|strate",
+      "bol*|bolo ... straten~",
+      "zásielk*|balík*|balíč* sa stratil*"
+    ],
+    "cancelled": [
+      "zásielk*|doručenie|preprava ... bola|bolo zrušen~|stornovan~",
+      "sme ... zrušili zásielku|prepravu",
+      "storno zásielky"
+    ]
+  },
+  "labels": {
+    "trackingNumber": [
+      "číslo zásielky|balíka|balíčka",
+      "číslo vašej|vášho zásielky|balíka",
+      "číslo na sledovanie",
+      "sledovacie číslo",
+      "zásielk* číslo|č",
+      "balík* číslo|č",
+      "podacie číslo",
+      "balíč* číslo|č"
+    ],
+    "pickupCode": [
+      "kód na vyzdvihnutie|výdaj|otvorenie|odber|prevzatie",
+      "kód pre vyzdvihnutie|výdaj",
+      "vyzdvihovací kód",
+      "heslo na|pre vyzdvihnutie|výdaj",
+      "heslo zásielky",
+      "pin",
+      "pin kód",
+      "váš|tvoj kód",
+      "zadajte kód",
+      "heslo pre vydanie",
+      "heslo na vydanie",
+      "kód pre|na otvorenie|prevzatie",
+      "aplikácie alebo kódu",
+      "kód pre otvorenie schránky",
+      "pin na|pre prevzatie|vyzdvihnutie"
+    ],
+    "pickupDeadline": [
+      "vyzdvihnite|vyzdvihnúť ... najneskôr do",
+      "vyzdvihnite|vyzdvihnúť ... do",
+      "na vyzdvihnutie do",
+      "vyzdvihnutie do",
+      "najneskôr do",
+      "uložen~ ... do",
+      "čaká ... do",
+      "počká ... do",
+      "odberná lehota ... do",
+      "odberná lehota končí|je|trvá",
+      "úložná doba ... do",
+      "úložná doba je|končí|trvá",
+      "termín vyzdvihnutia",
+      "najneskôr",
+      "dnes|zajtra ... posledný deň",
+      "dnes|zajtra končí"
+    ],
+    "pickupPoint": [
+      "výdajné miesto",
+      "odberné miesto",
+      "miesto vyzdvihnutia|výdaja|odberu",
+      "adresa výdajného|odberného miesta",
+      "kde vyzdvihnúť"
+    ],
+    "otherNumber": [
+      "objednávk*",
+      "číslo objednávky",
+      "faktúr*",
+      "variabilný symbol",
+      "reklamáci*"
+    ]
+  },
+  "months": {
+    "januar": 1,
+    "februar": 2,
+    "marec": 3,
+    "marca": 3,
+    "april": 4,
+    "maj": 5,
+    "jun": 6,
+    "jul": 7,
+    "august": 8,
+    "septem": 9,
+    "oktob": 10,
+    "novem": 11,
+    "decem": 12
+  },
+  "days": {
+    "dnes": 0,
+    "zajtra": 1
+  }
+}

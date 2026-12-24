@@ -1,0 +1,245 @@
+{
+  "language": "hu",
+  "words": [
+    "csomag*",
+    "küldemény*",
+    "a",
+    "az",
+    "és",
+    "kérjük",
+    "átv*",
+    "köszönjük",
+    "szia",
+    "futár*",
+    "van",
+    "kód"
+  ],
+  "conditional": [
+    "ha",
+    "amennyiben",
+    "amint",
+    "amikor",
+    "ellenkező esetben",
+    "miután",
+    "ameddig",
+    "addig"
+  ],
+  "future": [
+    "fogjuk",
+    "fogja",
+    "lesz"
+  ],
+  "ignore": [
+    "mail ... automatikus*",
+    "üzenet ... elküldtük|küldtük",
+    "mail értesítést küldünk",
+    "tárgyú e mail",
+    "nincs lehetőség"
+  ],
+  "conversation": [
+    "új üzenet",
+    "vásárlási probléma",
+    "kérdés a vásárlással",
+    "reklamáció*"
+  ],
+  "events": {
+    "label_created": [
+      "csomag* adatait megkaptuk",
+      "csomag* ... regisztráltuk",
+      "várjuk ... csomag* feladását",
+      "csomagszámot hoztak létre",
+      "még nem adták át"
+    ],
+    "in_transit": [
+      "csomag*|küldemény*|rendelés* ... úton van",
+      "csomag*|küldemény* ... úton",
+      "úton van hozzád|önhöz",
+      "átvettük ... csomag*|küldemény*",
+      "csomag*|küldemény* ... átvettük",
+      "csomag*|küldemény* ... átadta nekünk",
+      "átadtuk ... futár*|szállító*",
+      "feladtuk ... csomag*|küldemény*",
+      "csomag*|küldemény* ... feladtuk|feladták",
+      "útnak indult",
+      "elfogadták a szállításra",
+      "szállítás alatt",
+      "úton van",
+      "átadta nekünk",
+      "feladtuk",
+      "csomag*|küldemény* ... raktárunk*",
+      "repülőgép fedélzetén",
+      "hamarosan megérkezik",
+      "mai napon ... adott fel",
+      "küldemény feladás*"
+    ],
+    "redirected": [
+      "csomag*|küldemény* ... átirányít*",
+      "átirányítottuk ... csomag*|küldemény*",
+      "új átvételi pont|hely",
+      "megváltozott az átvételi pont|hely"
+    ],
+    "delivery_estimate": [
+      "holnap ... kézbesít*|szállít*|érkezik|megérkezik",
+      "várható|tervezett kézbesítés|szállítás",
+      "várható|tervezett kézbesítési|szállítási idő*|időpont*|dátum*",
+      "várhatóan ... érkezik|kézbesít*"
+    ],
+    "out_for_delivery": [
+      "ma ... kézbesít*|kiszállít*|érkezik|megérkezik|szállítjuk|hozza",
+      "kézbesítés alatt",
+      "kiszállítás alatt",
+      "futárnál van",
+      "futár* ... úton van",
+      "futár* ... elindult",
+      "kézbesítőnél van",
+      "futár* ... kézbesítésre átvette",
+      "mai napon ... szállítja ki",
+      "mai kézbesítés*",
+      "átveheti futárunktól",
+      "küldemény*|csomag* ... átveheti futárunktól"
+    ],
+    "pickup_ready": [
+      "csomag*|küldemény* ... átvehet*",
+      "átvehet* ... csomag*|küldemény*",
+      "készen áll az átvételre",
+      "átvételre kész|vár|készen",
+      "átvételre készen",
+      "csomag* megérkezett",
+      "megérkezett ... csomag*|küldemény*",
+      "megérkezett az átvételi pontra|automatába|csomagautomatába|boxba",
+      "csomag*|küldemény* ... vár rád|önre",
+      "rád|önre vár ... csomag*|küldemény*",
+      "csomagpontba érkezett",
+      "veheted|veheti át",
+      "az átvételi ponton vár",
+      "készen áll átvételre",
+      "átvehető az átvételi ponton"
+    ],
+    "pickup_reminder": [
+      "ne felejtse|felejtsd|felejtsék el átvenni",
+      "ne felejtse|felejtsd|felejtsék el ... átvenni",
+      "emlékeztet* ... átvétel*|átven*|átvehet*|csomag*",
+      "még mindig|továbbra ... vár|átvehet*|várja|várunk",
+      "továbbra is ... vár|átvehet*|várja",
+      "még nem vetted|vette|vették át",
+      "át nem vett csomag*|küldemény*",
+      "utolsó nap* ... átvétel*|átvehet*|átven*",
+      "csomagmegőrzés utolsó napja",
+      "hamarosan lejár ... átvétel*|megőrzés*",
+      "átvételi emlékeztető",
+      "megőrzés utolsó napja",
+      "az utolsó amikor ... átvenni",
+      "holnapi nap ... utolsó"
+    ],
+    "delivered": [
+      "csomag*|küldemény* ... kézbesítettük|kézbesítették|kézbesítve",
+      "sikeresen kézbesít*",
+      "kézbesítettük ... csomag*|küldemény*",
+      "sikeres kézbesítés"
+    ],
+    "picked_up": [
+      "csomag*|küldemény* ... átvették|átvetted|átvette",
+      "sikeresen átvett*|átvette",
+      "köszönjük hogy átvetted|átvette",
+      "csomagküldés teljesült",
+      "sikeres átvétel"
+    ],
+    "delivery_failed": [
+      "sikertelen kézbesítés*",
+      "sikertelen kiszállítás*",
+      "nem sikerült ... kézbesít*|átad*|kiszállít*",
+      "nem tudtuk ... kézbesít*|átad*|kiszállít*",
+      "kézbesítési kísérlet sikertelen",
+      "futár* ... nem talált*"
+    ],
+    "returned": [
+      "visszaküldtük ... feladó*",
+      "visszaküld* ... feladó*",
+      "feladónak visszaküld*",
+      "vissza ... feladó*",
+      "feladó* ... visszaküld*|visszaszállít*",
+      "visszaszállítását megkezdtük",
+      "visszaszállítottuk",
+      "visszaszállítjuk",
+      "csomag* ... visszaszállít*",
+      "címzett nem vette át"
+    ],
+    "damaged_or_lost": [
+      "csomag*|küldemény* ... megsérült|sérült",
+      "csomag*|küldemény* ... elveszett",
+      "megsérült ... csomag*|küldemény*"
+    ],
+    "cancelled": [
+      "csomag*|küldemény*|szállítás* ... töröltük|törölték|törölve|lemondtuk",
+      "töröltük ... csomag*|küldemény*|szállítás*"
+    ]
+  },
+  "labels": {
+    "trackingNumber": [
+      "csomagszám",
+      "csomagszáma",
+      "csomag száma|azonosítója",
+      "csomagazonosító",
+      "küldeményazonosító",
+      "küldemény száma|azonosítója",
+      "nyomkövetési szám|azonosító|kód",
+      "követési szám|azonosító"
+    ],
+    "pickupCode": [
+      "átvételi kód",
+      "átvételi kódja|kódod",
+      "nyitókód",
+      "nyitókódod",
+      "pin",
+      "pin kód",
+      "pinkód",
+      "ajtónyitó kód",
+      "add|adja meg a kódot",
+      "átvételhez szükséges jelszó",
+      "jelszó",
+      "átvételhez szükséges kód"
+    ],
+    "pickupDeadline": [
+      "átvehet*",
+      "átvételi határidő",
+      "átvétel határideje",
+      "átvételi idő",
+      "legkésőbb",
+      "megőrizzük",
+      "őrizzük",
+      "veheted|veheti át"
+    ],
+    "pickupPoint": [
+      "átvételi pont",
+      "átvételi hely",
+      "átvétel helye",
+      "átvételi pont|hely címe",
+      "csomagautomata",
+      "automata címe"
+    ],
+    "otherNumber": [
+      "rendelés*",
+      "rendelésszám*",
+      "számla*",
+      "reklamáció*"
+    ]
+  },
+  "months": {
+    "januar": 1,
+    "februar": 2,
+    "marcius": 3,
+    "aprilis": 4,
+    "majus": 5,
+    "junius": 6,
+    "julius": 7,
+    "augusztus": 8,
+    "szeptember": 9,
+    "oktober": 10,
+    "november": 11,
+    "december": 12
+  },
+  "days": {
+    "ma": 0,
+    "holnap": 1
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "language": "pl",
+  "words": [
+    "przesyłk*",
+    "paczk*",
+    "jest",
+    "się",
+    "dla",
+    "prosimy",
+    "odbi*",
+    "odebr*",
+    "twoj*",
+    "numer",
+    "dziękujemy",
+    "dzień",
+    "państwa",
+    "kurier",
+    "czeka"
+  ],
+  "conditional": [
+    "jeśli",
+    "jeżeli",
+    "gdyby",
+    "gdy",
+    "kiedy",
+    "jak tylko",
+    "w przeciwnym razie",
+    "w przypadku",
+    "po upływie",
+    "zanim",
+    "dopóki",
+    "czy"
+  ],
+  "future": [
+    "będzie",
+    "będą",
+    "zostanie",
+    "zostaną"
+  ],
+  "ignore": [
+    "wiadomość ... wysłana|wygenerowana|generowana",
+    "informacj*|płatność|płatności|faktur* ... wysłan~"
+  ],
+  "conversation": [
+    "nowa wiadomość",
+    "problem z zakupem",
+    "twój problem",
+    "dyskusja",
+    "reklamacj*"
+  ],
+  "events": {
+    "label_created": [
+      "przesyłk*|paczk* została zarejestrowana",
+      "otrzymaliśmy dane przesyłki",
+      "etykieta ... została utworzona",
+      "przygotowan* przez nadawcę",
+      "spakowana i czeka na wysyłkę",
+      "czeka na wysyłkę|kuriera",
+      "czeka na odbiór przez kuriera",
+      "przygotowane do wysyłki",
+      "przygotowan~ do wysyłki"
+    ],
+    "in_transit": [
+      "przesyłk*|paczk*|zamówieni* ... jest w drodze",
+      "przesyłk*|paczk* ... w drodze do",
+      "jest już w drodze",
+      "została|zostało wysłan~|nadan~",
+      "przesyłk*|paczk* wysłan~|nadan~",
+      "wysłaliśmy",
+      "odebraliśmy przesyłkę|paczkę od",
+      "przekazan~ kurierowi|przewoźnikowi",
+      "przekazan~ do firmy kurierskiej",
+      "przekazaliśmy ... kurierowi|przewoźnikowi",
+      "przyjęt~ do transportu",
+      "opuściła magazyn|sortownię",
+      "jest w transporcie",
+      "w drodze do",
+      "przekazan~ do wysyłki",
+      "wyruszył* w podróż|drogę",
+      "potwierdzenie nadania",
+      "przekazan~ doręczycielowi"
+    ],
+    "redirected": [
+      "została|zostało|zostanie przekierowan~",
+      "przekierowaliśmy",
+      "zmiana punktu odbioru|paczkomatu",
+      "nowy punkt odbioru",
+      "zmieniliśmy punkt odbioru"
+    ],
+    "delivery_estimate": [
+      "doręczymy|dostarczymy|doręczy|dostarczy ... jutro",
+      "jutro ... doręczymy|dostarczymy|doręczy|dostarczy",
+      "przewidywan*|planowan*|spodziewan* dostaw*|doręczeni*",
+      "przewidywan*|planowan* data|termin dostawy|doręczenia"
+    ],
+    "out_for_delivery": [
+      "dziś|dzisiaj ... dostarczy|dostarczymy|doręczy|doręczymy|dostarczona|doręczona",
+      "dostarczy|dostarczymy|doręczy|doręczymy ... dziś|dzisiaj",
+      "dostawa dzisiaj|dziś",
+      "wydan~ do doręczenia|dostarczenia",
+      "wydan~ kurierowi do doręczenia",
+      "jest w doręczeniu",
+      "kurier jest w drodze",
+      "kurier ... wyruszył",
+      "w doręczeniu",
+      "kurier jedzie do ciebie",
+      "dziś|dzisiaj ją|je dostarczy|doręczy"
+    ],
+    "pickup_ready": [
+      "gotow* do odbioru|odebrania",
+      "czeka na odbiór|odebranie",
+      "czeka ... na ciebie",
+      "na ciebie czeka",
+      "czeka na państwa|panią|pana",
+      "możesz ... odebrać",
+      "można ... odebrać",
+      "mogą państwo ... odebrać",
+      "czeka w paczkomacie|punkcie|automacie",
+      "dotarła do punktu|paczkomatu|automatu",
+      "została|jest ... dostarczon~|doręczon~ do punktu|paczkomatu|automatu",
+      "jest już w paczkomacie|punkcie|automacie",
+      "umieszczona w paczkomacie|automacie",
+      "odbierz ... przesyłkę|paczkę",
+      "przesyłk*|paczk* do odbioru",
+      "prosimy o odbiór ... przesyłk*|paczk*"
+    ],
+    "pickup_reminder": [
+      "nie zapomnij ... odebrać",
+      "przypomnieni* ... odbior*|odebrać|odebraniu|nieodebran*",
+      "przypominamy ... odbior*|odebrać|odebraniu|nieodebran*|czeka",
+      "nieodebran* przesyłk*|paczk*",
+      "nadal|wciąż|ciągle ... czeka",
+      "czeka nadal|wciąż",
+      "nadal|wciąż|jeszcze nie została|zostało odebran~",
+      "ostatni dzień ... odbi*|odebr*",
+      "zostało ... na odbiór",
+      "kończy się czas na|termin odbi*",
+      "pamiętaj o odbiorze",
+      "nie została|zostało odebran~"
+    ],
+    "delivered": [
+      "została|zostało|zostały ... doręczon~|dostarczon~",
+      "przesyłk*|paczk* doręczon~|dostarczon~",
+      "doręczyliśmy|dostarczyliśmy",
+      "pomyślnie doręczon~|dostarczon~",
+      "doręczono"
+    ],
+    "picked_up": [
+      "została|zostało|zostały ... odebran~",
+      "przesyłk*|paczk* odebran~",
+      "odebrałeś|odebrałaś|odebrano ... przesyłk*|paczk*",
+      "dziękujemy za odbiór|odebranie",
+      "odebrano"
+    ],
+    "delivery_failed": [
+      "nieudan* prób* doręczenia|dostarczenia|dostawy",
+      "nieudan* doręczeni*|dostaw*",
+      "nie udało się ... doręczyć|dostarczyć",
+      "nie udało nam się ... doręczyć|dostarczyć",
+      "nie zastaliśmy",
+      "kurier ... nie zastał",
+      "nie została|zostało doręczon~|dostarczon~",
+      "przesyłk*|paczk* niedoręczon~"
+    ],
+    "returned": [
+      "zwrot ... do nadawcy",
+      "zwrócon~ ... do nadawcy",
+      "zwróciliśmy ... do nadawcy|nadawcy",
+      "wraca|wróciła|odesłana|odesłaliśmy|odsyłamy ... do nadawcy",
+      "zwrócon~ nadawcy",
+      "upłynął termin odbioru",
+      "czas na odbiór ... minął",
+      "nie została|zostało odebran~ ... wraca",
+      "dlatego wraca do"
+    ],
+    "damaged_or_lost": [
+      "została|zostało|jest ... uszkodzon~",
+      "uszkodzon~ przesyłk*|paczk*",
+      "została|zostało ... zagubion~",
+      "zagubion~ przesyłk*|paczk*",
+      "przesyłk*|paczk* zaginęła"
+    ],
+    "cancelled": [
+      "przesyłk*|dostawa|nadanie ... została|zostało anulowan~",
+      "anulowaliśmy ... przesyłkę|dostawę|nadanie",
+      "anulowan~ przesyłk*"
+    ]
+  },
+  "labels": {
+    "trackingNumber": [
+      "numer przesyłki|paczki",
+      "nr przesyłki|paczki",
+      "numer twojej|państwa przesyłki|paczki",
+      "numer śledzenia",
+      "numer nadania",
+      "przesyłk* numer|nr",
+      "paczk* numer|nr",
+      "numer listu przewozowego"
+    ],
+    "pickupCode": [
+      "kod odbioru",
+      "kod do odbioru|otwarcia",
+      "kod odbioru przesyłki|paczki",
+      "pin",
+      "kod pin",
+      "hasło odbioru",
+      "wpisz kod",
+      "twój kod"
+    ],
+    "pickupDeadline": [
+      "odbierz|odebrać ... najpóźniej do",
+      "odbierz|odebrać ... do",
+      "czeka ... do",
+      "do odbioru do",
+      "odbiór do",
+      "najpóźniej do",
+      "termin odbioru ... do",
+      "termin odbioru",
+      "czas na odbiór ... do",
+      "czas na odbiór",
+      "najpóźniej",
+      "dziś|dzisiaj|jutro ... ostatni dzień"
+    ],
+    "pickupPoint": [
+      "punkt odbioru",
+      "miejsce odbioru",
+      "adres punktu odbioru",
+      "adres paczkomatu|automatu",
+      "paczkomat",
+      "gdzie odebrać"
+    ],
+    "otherNumber": [
+      "zamówieni*",
+      "numer zamówienia",
+      "faktur*",
+      "reklamacj*"
+    ]
+  },
+  "months": {
+    "stycz": 1,
+    "luty": 2,
+    "lutego": 2,
+    "marz": 3,
+    "marca": 3,
+    "kwie": 4,
+    "maj": 5,
+    "czerw": 6,
+    "lip": 7,
+    "sierp": 8,
+    "wrze": 9,
+    "pazdz": 10,
+    "listopad": 11,
+    "grud": 12
+  },
+  "days": {
+    "dziś": 0,
+    "dzisiaj": 0,
+    "jutro": 1
+  }
+}

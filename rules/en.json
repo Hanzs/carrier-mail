@@ -1,0 +1,231 @@
+{
+  "language": "en",
+  "words": [
+    "parcel",
+    "package",
+    "the",
+    "your",
+    "is",
+    "you",
+    "please",
+    "pickup",
+    "collect",
+    "delivery",
+    "thank",
+    "order"
+  ],
+  "conditional": [
+    "if",
+    "once",
+    "when",
+    "as soon as",
+    "unless",
+    "otherwise",
+    "in case",
+    "as soon",
+    "until",
+    "before"
+  ],
+  "future": [
+    "will be",
+    "shall be"
+  ],
+  "ignore": [
+    "mail was|is ... sent|generated",
+    "message was|is|has ... sent|generated",
+    "payment|invoice|refund ... sent"
+  ],
+  "conversation": [
+    "new message",
+    "question about"
+  ],
+  "events": {
+    "label_created": [
+      "shipping label ... created",
+      "shipment information received",
+      "waiting for ... sender to drop",
+      "is ready to ship|be shipped",
+      "ready to ship"
+    ],
+    "in_transit": [
+      "is on its way",
+      "is on the way",
+      "parcel|package|order|shipment ... on its way",
+      "parcel|package|order|shipment ... in transit",
+      "has been shipped|dispatched",
+      "handed over to the carrier|courier",
+      "we have collected|received your parcel|package",
+      "picked up from the sender",
+      "left the depot|warehouse",
+      "in transit",
+      "on its way",
+      "shipment dispatched",
+      "cleared customs",
+      "in your country",
+      "with|by the|your local carrier",
+      "with local carrier",
+      "collected by the|our|your ... carrier|partner|courier",
+      "at the delivery|sorting center|centre",
+      "order shipped",
+      "left the ... region",
+      "has been|was collected by the|our|your ... carrier|partner|courier"
+    ],
+    "redirected": [
+      "has been|was redirected|rerouted",
+      "new pickup point|location",
+      "pickup point has changed",
+      "change of pickup point"
+    ],
+    "delivery_estimate": [
+      "arriving|delivery|delivered tomorrow",
+      "estimated|expected|scheduled delivery",
+      "delivery is scheduled for",
+      "will be delivered on|tomorrow"
+    ],
+    "out_for_delivery": [
+      "out for delivery",
+      "will be delivered today",
+      "arriving|delivery today",
+      "deliver ... today",
+      "with the courier for delivery",
+      "courier is on the|his|her way"
+    ],
+    "pickup_ready": [
+      "ready for pickup|collection|pick",
+      "ready to collect|be collected",
+      "available for pickup|collection",
+      "awaiting pickup|collection",
+      "waiting for you",
+      "you can ... collect|pick ... it|parcel|package",
+      "arrived at the|your pickup|parcel|locker|collection",
+      "delivered to the|your pickup|parcel|locker|collection",
+      "is in the locker",
+      "please collect|pick ... parcel|package"
+    ],
+    "pickup_reminder": [
+      "pickup reminder",
+      "reminder ... collect|pick|uncollected|collection|pickup",
+      "still ... waiting|awaiting",
+      "uncollected parcel|package",
+      "has not yet been collected",
+      "has not been collected yet",
+      "remains uncollected",
+      "last day to collect|pick",
+      "last|final chance to collect|pick",
+      "do not forget to collect|pick",
+      "don t forget to collect|pick",
+      "collection reminder"
+    ],
+    "delivered": [
+      "has been|was|were|is delivered",
+      "has been|was successfully delivered",
+      "we|courier delivered your",
+      "successfully delivered",
+      "parcel|package|order|shipment delivered",
+      "confirm delivery of"
+    ],
+    "picked_up": [
+      "has been|was picked up",
+      "has been|was collected",
+      "has been|was successfully collected|picked",
+      "you have collected|picked",
+      "thank you for collecting",
+      "parcel|package collected",
+      "was picked up from",
+      "parcel is in your hands"
+    ],
+    "delivery_failed": [
+      "delivery failed",
+      "failed delivery",
+      "delivery attempt",
+      "attempted delivery",
+      "could not deliver",
+      "unable to deliver",
+      "could not be delivered",
+      "we missed you",
+      "has not been delivered"
+    ],
+    "returned": [
+      "returned|returning|return ... to ... sender",
+      "sent back to ... sender"
+    ],
+    "damaged_or_lost": [
+      "has been|was|is damaged",
+      "damaged parcel|package",
+      "has been|was|is lost",
+      "lost parcel|package"
+    ],
+    "cancelled": [
+      "shipment|delivery|parcel ... has been|was cancelled|canceled",
+      "shipment|delivery cancelled|canceled"
+    ]
+  },
+  "labels": {
+    "trackingNumber": [
+      "tracking number|no|id|code",
+      "parcel|package|shipment number|no|id",
+      "consignment number"
+    ],
+    "pickupCode": [
+      "pickup|collection|locker|release|opening code",
+      "pick up code",
+      "code to|for collect|collection|pickup|open",
+      "pin",
+      "pin code",
+      "your code"
+    ],
+    "pickupDeadline": [
+      "collect|pick ... by|before|until",
+      "pickup|collection ... by|before|until",
+      "available until",
+      "waiting ... until",
+      "kept|stored ... until|for",
+      "deadline",
+      "latest by"
+    ],
+    "pickupPoint": [
+      "pickup point|location|address",
+      "pick up point|location|address",
+      "collection point|address",
+      "parcel shop",
+      "parcel locker",
+      "locker"
+    ],
+    "otherNumber": [
+      "order",
+      "order number|no",
+      "invoice",
+      "claim",
+      "customer number|no"
+    ]
+  },
+  "months": {
+    "january": 1,
+    "february": 2,
+    "march": 3,
+    "april": 4,
+    "may": 5,
+    "june": 6,
+    "july": 7,
+    "august": 8,
+    "september": 9,
+    "october": 10,
+    "november": 11,
+    "december": 12,
+    "=jan": 1,
+    "=feb": 2,
+    "=mar": 3,
+    "=apr": 4,
+    "=jun": 6,
+    "=jul": 7,
+    "=aug": 8,
+    "=sep": 9,
+    "=oct": 10,
+    "=nov": 11,
+    "=dec": 12
+  },
+  "days": {
+    "today": 0,
+    "tomorrow": 1
+  }
+}
