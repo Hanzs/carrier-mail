@@ -1,0 +1,11 @@
+{
+  "id": "ceska-posta",
+  "name": "Česká pošta",
+  "countries": ["CZ"],
+  "aliases": ["Česká pošta", "České pošty", "Balíkovna", "Balíkovně"],
+  "domains": ["cpost.cz", "ceskaposta.cz", "balikovna.cz"],
+  "trackingNumbers": [
+    { "pattern": "[A-Z]{2}\\d{9}CZ", "distinctive": true, "checksum": "s10", "example": "RR123456785CZ", "source": "https://en.wikipedia.org/wiki/S10_(UPU_standard)" },
+    { "pattern": "[A-Z]{2}\\d{10}[A-Z]", "distinctive": true, "example": "NR0000000001X", "source": "Seen in e-mails from the carrier" }
+  ]
+}

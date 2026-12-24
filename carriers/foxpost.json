@@ -1,0 +1,10 @@
+{
+  "id": "foxpost",
+  "name": "FOXPOST",
+  "countries": ["HU"],
+  "aliases": ["FOXPOST"],
+  "domains": ["foxpost.hu"],
+  "trackingNumbers": [
+    { "pattern": "CLFOX\\d{12,18}", "distinctive": true, "example": "CLFOX000000000000001", "source": "Seen in e-mails, not documented by the carrier" }
+  ]
+}

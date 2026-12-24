@@ -1,0 +1,10 @@
+{
+  "id": "inpost",
+  "name": "InPost",
+  "countries": ["PL"],
+  "aliases": ["InPost", "Paczkomat InPost"],
+  "domains": ["inpost.pl"],
+  "trackingNumbers": [
+    { "pattern": "\\d{24}", "distinctive": false, "example": "000000000000000000000001", "source": "Seen in e-mails from the carrier" }
+  ]
+}

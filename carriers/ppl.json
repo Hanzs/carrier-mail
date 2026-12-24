@@ -1,0 +1,10 @@
+{
+  "id": "ppl",
+  "name": "PPL",
+  "countries": ["CZ"],
+  "aliases": ["PPL"],
+  "domains": ["ppl.cz"],
+  "trackingNumbers": [
+    { "pattern": "\\d{11}", "distinctive": false, "example": "00000000001", "source": "Seen in e-mails from the carrier" }
+  ]
+}

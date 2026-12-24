@@ -1,0 +1,10 @@
+{
+  "id": "packeta",
+  "name": "Packeta",
+  "countries": ["CZ", "SK", "HU", "PL", "RO"],
+  "aliases": ["Packeta", "Zásilkovna", "Zásielkovňa", "Z-BOX"],
+  "domains": ["packeta.com", "packeta.cz", "packeta.sk", "packeta.hu", "packeta.pl", "packeta.ro", "zasilkovna.cz"],
+  "trackingNumbers": [
+    { "pattern": "Z\\d{10}", "distinctive": true, "example": "Z1234567890", "source": "https://old.docs.packeta.com/04-label/01-label.html" }
+  ]
+}

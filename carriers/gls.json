@@ -1,0 +1,10 @@
+{
+  "id": "gls",
+  "name": "GLS",
+  "countries": ["CZ", "SK", "PL", "HU"],
+  "aliases": ["GLS"],
+  "domains": ["gls-czech.com", "gls-slovakia.com", "gls-hungary.com", "gls-group.eu", "gls-group.com"],
+  "trackingNumbers": [
+    { "pattern": "\\d{10,11}", "distinctive": false, "example": "00000000001", "source": "Seen in e-mails from the carrier" }
+  ]
+}

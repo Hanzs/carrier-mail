@@ -1,0 +1,10 @@
+{
+  "id": "dpd",
+  "name": "DPD",
+  "countries": ["CZ", "SK", "PL", "HU"],
+  "aliases": ["DPD"],
+  "domains": ["dpd.com", "dpd.cz", "dpd.sk", "dpd.hu", "dpd.com.pl"],
+  "trackingNumbers": [
+    { "pattern": "\\d{14}", "distinctive": false, "example": "00000000000001", "source": "https://github.com/jkeen/tracking_number_data/blob/main/couriers/dpd.json" }
+  ]
+}

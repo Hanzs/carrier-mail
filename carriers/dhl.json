@@ -1,0 +1,8 @@
+{
+  "id": "dhl",
+  "name": "DHL",
+  "countries": ["CZ", "SK", "PL", "HU"],
+  "aliases": ["DHL"],
+  "domains": ["dhl.com", "dhl.cz", "dhl.sk", "dhl.pl", "dhl.hu"],
+  "trackingNumbers": []
+}

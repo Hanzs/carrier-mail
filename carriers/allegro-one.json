@@ -1,0 +1,10 @@
+{
+  "id": "allegro-one",
+  "name": "One by Allegro",
+  "countries": ["PL", "CZ", "SK", "HU"],
+  "aliases": ["One by Allegro", "Allegro One", "One Box by Allegro"],
+  "domains": [],
+  "trackingNumbers": [
+    { "pattern": "A0(?=(?:[A-Z]*\\d){2})[0-9A-Z]{8}", "distinctive": true, "example": "A0EXAMPL12", "source": "Seen in e-mails, not documented by the carrier" }
+  ]
+}
