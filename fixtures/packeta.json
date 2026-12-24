@@ -1,0 +1,59 @@
+[
+  {
+    "name": "cs: ready, code, deadline after New Year, conditional return",
+    "email": {
+      "from": "Packeta <info@packeta.com>", "receivedAt": "2026-12-24T09:00:00Z",
+      "subject": "Zásilka je připravena k vyzvednutí",
+      "text": "Dobrý den,\nVaše zásilka Z 123 4567 890 dorazila do Z-BOXu.\nKód pro vyzvednutí: 482 913\nVyzvedněte ji nejpozději do 2. 1. 18:00.\nVýdejní místo: Z-BOX Příkladov, Dlouhá 1\nPokud si ji nevyzvednete, vrátíme ji odesílateli."
+    },
+    "expect": { "event": "pickup_ready", "confidence": "high", "language": "cs", "carrier": "packeta", "trackingNumbers": ["Z1234567890"], "pickupCode": "482 913", "deadline": "2027-01-02", "time": "18:00", "pickupPoint": "Z-BOX Příkladov, Dlouhá 1", "needsReview": false }
+  },
+  {
+    "name": "cs: reminder wins over ready",
+    "email": { "from": "info@packeta.com", "subject": "Zásilka čeká na vyzvednutí", "text": "Vaše zásilka Z0000000001 na vás stále čeká. Zatím nebyla vyzvednuta." },
+    "expect": { "event": "pickup_reminder", "carrier": "packeta", "trackingNumbers": ["Z0000000001"], "pickupCode": null, "needsReview": false }
+  },
+  {
+    "name": "cs: on the way, future pickup is not ready yet",
+    "email": { "from": "info@packeta.com", "subject": "Zásilka je na cestě k vám", "text": "Zásilku Z0000000002 jsme právě převzali. Jakmile bude připravena k vyzvednutí, pošleme vám kód." },
+    "expect": { "event": "in_transit", "confidence": "high", "pickupCode": null, "needsReview": false }
+  },
+  {
+    "name": "sk: ready in HTML with a commented-out estimate",
+    "email": {
+      "from": "info@packeta.sk", "receivedAt": "2026-11-10T08:00:00Z", "subject": "Zásielka je pripravená na vyzdvihnutie",
+      "html": "<html><head><style>.x{color:red}</style><title>Doručíme zajtra</title></head><body><!-- <p>Zásielku vám doručíme dnes</p> --><p>Dobrý de&#328;,</p><p>z&aacute;sielka <b>Z&nbsp;000&nbsp;0000&nbsp;003</b> na v&aacute;s čaká.</p><table><tr><td>Heslo na vyzdvihnutie</td><td><b>K7X9Q2</b></td></tr></table><p>Vyzdvihnite si ju do 17. 11. 2026.</p></body></html>"
+    },
+    "expect": { "event": "pickup_ready", "language": "sk", "carrier": "packeta", "trackingNumbers": ["Z0000000003"], "pickupCode": "K7X9Q2", "deadline": "2026-11-17", "needsReview": false }
+  },
+  {
+    "name": "sk: handed over for transport",
+    "email": { "from": "info@packeta.sk", "subject": "Zásielka bola prijatá do prepravy", "text": "Zásielku Z0000000004 sme prevzali od odosielateľa." },
+    "expect": { "event": "in_transit", "language": "sk", "trackingNumbers": ["Z0000000004"] }
+  },
+  {
+    "name": "sk: picked up",
+    "email": { "from": "info@packeta.sk", "subject": "Zásielka bola vyzdvihnutá", "text": "Ďakujeme, zásielka Z0000000005 bola úspešne vyzdvihnutá." },
+    "expect": { "event": "picked_up", "confidence": "high", "trackingNumbers": ["Z0000000005"] }
+  },
+  {
+    "name": "pl: ready",
+    "email": { "from": "info@packeta.pl", "receivedAt": "2026-10-01T10:00:00Z", "subject": "Twoja paczka jest gotowa do odbioru", "text": "Przesyłka Z0000000006 czeka w punkcie.\nKod odbioru: 7741\nOdbierz ją do 8 października 2026." },
+    "expect": { "event": "pickup_ready", "language": "pl", "pickupCode": "7741", "deadline": "2026-10-08", "trackingNumbers": ["Z0000000006"] }
+  },
+  {
+    "name": "hu: ready with the deadline before the word",
+    "email": { "from": "info@packeta.hu", "receivedAt": "2026-10-01T10:00:00Z", "subject": "A csomagod megérkezett", "text": "A Z0000000007 számú csomagod átvehető a Z-BOX automatában.\nÁtvételi kód: 90215\nÁtvételi határidő: 2026. 10. 04." },
+    "expect": { "event": "pickup_ready", "language": "hu", "carrier": "packeta", "pickupCode": "90215", "deadline": "2026-10-04" }
+  },
+  {
+    "name": "cs: returned to sender",
+    "email": { "from": "info@packeta.com", "subject": "Informace o zásilce Z0000000008", "text": "Zásilku jsme vrátili odesílateli, protože nebyla vyzvednuta včas." },
+    "expect": { "event": "returned", "trackingNumbers": ["Z0000000008"], "needsReview": false }
+  },
+  {
+    "name": "two parcels in one e-mail need a person",
+    "email": { "from": "info@packeta.com", "subject": "Zásilky jsou připraveny k vyzvednutí", "text": "Čekají na vás zásilky Z0000000009 a Z0000000010." },
+    "expect": { "event": "pickup_ready", "trackingNumbers": ["Z0000000009", "Z0000000010"], "warnings": ["multiple_tracking_numbers"], "needsReview": true }
+  }
+]

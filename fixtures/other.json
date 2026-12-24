@@ -1,0 +1,202 @@
+[
+  {
+    "name": "en: ready",
+    "email": {
+      "from": "Shop <hello@shop.example>",
+      "receivedAt": "2026-06-01T10:00:00Z",
+      "subject": "Your parcel is ready for pickup",
+      "text": "Tracking number: 00000000000007\nPickup code: 73K2\nPlease collect it by June 8, 2026.\nPickup point: Corner Shop, 1 Example Street"
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "language": "en",
+      "carrier": null,
+      "pickupCode": "73K2",
+      "deadline": "2026-06-08",
+      "pickupPoint": "Corner Shop, 1 Example Street"
+    }
+  },
+  {
+    "name": "en: do not forget",
+    "email": {
+      "subject": "Don't forget to collect your parcel",
+      "text": "It is still waiting for you. If you do not collect it, it will be returned to the sender."
+    },
+    "expect": {
+      "event": "pickup_reminder",
+      "confidence": "high",
+      "needsReview": false
+    }
+  },
+  {
+    "name": "carrier mentioned in the text only",
+    "email": {
+      "from": "obchod@shop.example",
+      "subject": "Objednávku jsme odeslali",
+      "text": "Balík jsme předali dopravci PPL. Číslo zásilky: 40000000001"
+    },
+    "expect": {
+      "event": "in_transit",
+      "carrier": "ppl",
+      "trackingNumbers": [
+        "40000000001"
+      ]
+    }
+  },
+  {
+    "name": "pl: InPost from a shop",
+    "email": {
+      "from": "sklep@shop.example",
+      "subject": "Paczka czeka w paczkomacie",
+      "text": "Paczka InPost jest gotowa do odbioru. Kod odbioru: 112233"
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "carrier": "inpost",
+      "pickupCode": "112233"
+    }
+  },
+  {
+    "name": "two different codes: no code is returned",
+    "email": {
+      "subject": "Zásilka je připravena k vyzvednutí",
+      "text": "Kód pro vyzvednutí: 1111\nKód pro vyzvednutí: 2222"
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "pickupCode": null,
+      "warnings": [
+        "multiple_pickup_codes"
+      ],
+      "needsReview": true
+    }
+  },
+  {
+    "name": "tracking number is never a pickup code",
+    "email": {
+      "subject": "Zásilka je připravena k vyzvednutí",
+      "text": "Číslo zásilky: 4000000001\nVáš kód: 4000000001"
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "trackingNumbers": [
+        "4000000001"
+      ],
+      "pickupCode": null
+    }
+  },
+  {
+    "name": "invoice is not a shipment e-mail",
+    "email": {
+      "from": "fakturace@shop.example",
+      "subject": "Faktura č. 2026000123",
+      "text": "Děkujeme za nákup. Fakturu najdete v příloze. Splatnost do 24. 12. 2026."
+    },
+    "expect": {
+      "event": "unknown",
+      "confidence": "none",
+      "trackingNumbers": [],
+      "pickupCode": null,
+      "deadline": null,
+      "needsReview": false
+    }
+  },
+  {
+    "name": "advert that mentions a pickup point",
+    "email": {
+      "from": "news@shop.example",
+      "subject": "Slevy až 50 %",
+      "text": "Doručení na výdejní místo zdarma. Plakáty A0 PLAKATOV skladem. Zadejte kód VANOCE26."
+    },
+    "expect": {
+      "event": "unknown",
+      "trackingNumbers": []
+    }
+  },
+  {
+    "name": "only a condition, nothing has happened",
+    "email": {
+      "subject": "Jak funguje doručení",
+      "text": "Pokud vás kurýr nezastihne, bude zásilka uložena na pobočce."
+    },
+    "expect": {
+      "event": "unknown",
+      "needsReview": false
+    }
+  },
+  {
+    "name": "empty e-mail",
+    "email": {},
+    "expect": {
+      "event": "unknown",
+      "confidence": "none",
+      "warnings": [
+        "no_readable_content"
+      ],
+      "needsReview": false
+    }
+  },
+  {
+    "name": "cs: 'was ready for pickup' is not 'was picked up'",
+    "email": {
+      "subject": "Informace o zásilce",
+      "text": "Vaše zásilka byla připravena k vyzvednutí."
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "language": "cs"
+    }
+  },
+  {
+    "name": "sk: 'bola pripravená na vyzdvihnutie' is not 'bola vyzdvihnutá'",
+    "email": {
+      "subject": "Informácie",
+      "text": "Vaša zásielka bola pripravená na vyzdvihnutie."
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "language": "sk"
+    }
+  },
+  {
+    "name": "pl: 'gotowa do odebrania' is not 'odebrana'",
+    "email": {
+      "subject": "Informacja",
+      "text": "Twoja przesyłka jest gotowa do odebrania."
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "language": "pl"
+    }
+  },
+  {
+    "name": "cs: damaged parcel",
+    "email": {
+      "subject": "Informace o zásilce",
+      "text": "Zásilka byla během přepravy poškozena."
+    },
+    "expect": {
+      "event": "damaged_or_lost"
+    }
+  },
+  {
+    "name": "cs: cancelled",
+    "email": {
+      "subject": "Zásilka byla zrušena",
+      "text": "Přepravu jsme na žádost odesílatele zrušili."
+    },
+    "expect": {
+      "event": "cancelled"
+    }
+  },
+  {
+    "name": "broken HTML does not throw",
+    "email": {
+      "subject": "Zásilka je na cestě",
+      "html": "<div><p>Text &#99999999; &#xD800; <!-- never closed <b"
+    },
+    "expect": {
+      "event": "in_transit"
+    }
+  }
+]

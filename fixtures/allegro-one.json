@@ -1,0 +1,27 @@
+[
+  {
+    "name": "cs: ready, abbreviated month with time",
+    "email": { "from": "powiadomienia@marketplace.example", "receivedAt": "2026-12-23T09:40:00Z", "subject": "Balík na vás čeká", "text": "Vaše zásilka A0EXAMPL12 je uložena v One Boxu.\nDopravce: One by Allegro\nKód pro vyzvednutí\n318204\nVyzvedněte ji do 25 pro 10:40" },
+    "expect": { "event": "pickup_ready", "carrier": "allegro-one", "trackingNumbers": ["A0EXAMPL12"], "pickupCode": "318204", "deadline": "2026-12-25", "time": "10:40" }
+  },
+  {
+    "name": "cs: redirected without details",
+    "email": { "from": "powiadomienia@marketplace.example", "subject": "Zásilka byla přesměrována", "text": "Zásilku A0EXAMPL13 doručíme na jiné místo. O doručení vás budeme informovat." },
+    "expect": { "event": "redirected", "carrier": "allegro-one", "pickupCode": null, "deadline": null }
+  },
+  {
+    "name": "cs: returned, reason in brackets",
+    "email": { "from": "powiadomienia@marketplace.example", "subject": "Zásilku jsme vrátili odesílateli", "text": "Dopravce: One by Allegro\nČíslo zásilky: A0EXAMPL14\nZásilka byla připravena k vyzvednutí, ale nikdo si pro ni nepřišel." },
+    "expect": { "event": "returned", "confidence": "high", "trackingNumbers": ["A0EXAMPL14"], "needsReview": false }
+  },
+  {
+    "name": "pl: ready in a parcel locker",
+    "email": { "from": "powiadomienia@marketplace.example", "receivedAt": "2026-11-02T10:00:00Z", "subject": "Paczka czeka na Ciebie", "text": "Przesyłka A0EXAMPL15 jest już w automacie One by Allegro.\nKod odbioru: 660918\nCzas na odbiór: do 4 listopada, 12:15" },
+    "expect": { "event": "pickup_ready", "language": "pl", "carrier": "allegro-one", "pickupCode": "660918", "deadline": "2026-11-04", "time": "12:15" }
+  },
+  {
+    "name": "sk: on the way",
+    "email": { "from": "powiadomienia@marketplace.example", "subject": "Zásielka je na ceste", "text": "Zásielka A0EXAMPL16 bola odoslaná." },
+    "expect": { "event": "in_transit", "language": "sk", "carrier": "allegro-one" }
+  }
+]

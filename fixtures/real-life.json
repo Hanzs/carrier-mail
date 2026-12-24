@@ -1,0 +1,349 @@
+[
+  {
+    "name": "cs: a note about the e-mail is not a shipment",
+    "email": {
+      "from": "Obchod <info@example.com>",
+      "subject": "Děkujeme za nákup",
+      "text": "Platbu jsme přijali.\nTento e-mail byl odeslán automaticky, neodpovídejte na něj."
+    },
+    "expect": {
+      "event": "unknown",
+      "warnings": []
+    }
+  },
+  {
+    "name": "pl: a note about the e-mail is not a shipment",
+    "email": {
+      "from": "Sklep <info@example.com>",
+      "subject": "Kupiłeś i zapłaciłeś",
+      "text": "Wiadomość została wysłana automatycznie, dlatego na nią nie odpowiadaj."
+    },
+    "expect": {
+      "event": "unknown"
+    }
+  },
+  {
+    "name": "cs: information about a payment is not a shipment",
+    "email": {
+      "from": "Obchod <info@example.com>",
+      "subject": "Zaplaceno",
+      "text": "Informaci o platbě jsme odeslali podle zákona."
+    },
+    "expect": {
+      "event": "unknown"
+    }
+  },
+  {
+    "name": "cs: cash on delivery on its way is money, not a parcel",
+    "email": {
+      "from": "Zásilkovna <info@zasilkovna.cz>",
+      "subject": "Výplata dobírky",
+      "text": "Dobírka ve výši 100 CZK u zásilky Z 000 0000 201 už je na cestě."
+    },
+    "expect": {
+      "event": "unknown",
+      "trackingNumbers": [
+        "Z0000000201"
+      ]
+    }
+  },
+  {
+    "name": "cs: people quote a status in a message",
+    "email": {
+      "from": "Tržiště <info@example.com>",
+      "subject": "Máte novou zprávu od uživatele jana",
+      "text": "Proč je zásilka vrácená odesílateli?"
+    },
+    "expect": {
+      "event": "unknown",
+      "warnings": [
+        "conversation"
+      ],
+      "needsReview": false
+    }
+  },
+  {
+    "name": "cs: reply to a complaint",
+    "email": {
+      "from": "GLS <info@gls-czech.com>",
+      "subject": "Re: Reklamace 123",
+      "text": "Zásilka byla doručena podle systému včera."
+    },
+    "expect": {
+      "event": "unknown",
+      "carrier": "gls",
+      "warnings": [
+        "conversation"
+      ]
+    }
+  },
+  {
+    "name": "cs: a word between the label and the code on the next line",
+    "email": {
+      "from": "One <info@example.com>",
+      "receivedAt": "2026-12-22T13:00:00Z",
+      "subject": "Zásilka čeká na vyzvednutí",
+      "text": "Kód pro vyzvednutí zásilky\n012 345\nK vyzvednutí do\n24 pro 14:01"
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "pickupCode": "012 345",
+      "deadline": "2026-12-24",
+      "time": "14:01"
+    }
+  },
+  {
+    "name": "cs: code written one digit per line",
+    "email": {
+      "from": "Zásilkovna <info@zasilkovna.cz>",
+      "receivedAt": "2026-01-24T08:00:00Z",
+      "subject": "Zásilka je připravena k vyzvednutí",
+      "text": "Zásilku vyzvednete pomocí mobilní aplikace nebo kódu:\n1\n2\n3\n4\n5\n6\nK vyzvednutí nejpozději dnes do 23:59"
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "pickupCode": "123456",
+      "deadline": "2026-01-24",
+      "time": "23:59"
+    }
+  },
+  {
+    "name": "cs: password and a date in words",
+    "email": {
+      "from": "Zásilkovna <info@zasilkovna.cz>",
+      "receivedAt": "2026-11-12T10:00:00Z",
+      "subject": "Zásilka je připravena k výdeji",
+      "text": "Heslo pro vydání zásilky je AB1C2.\nZásilku si můžete vyzvednout nejpozději dne 16. listopadu."
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "pickupCode": "AB1C2",
+      "deadline": "2026-11-16"
+    }
+  },
+  {
+    "name": "cs: password without a digit",
+    "email": {
+      "from": "Zásilkovna <info@zasilkovna.cz>",
+      "subject": "Zásilka je připravena k výdeji",
+      "text": "Heslo pro vydání zásilky je ABCDE."
+    },
+    "expect": {
+      "pickupCode": "ABCDE"
+    }
+  },
+  {
+    "name": "cs: code in small letters",
+    "email": {
+      "from": "Balíkovna <info@balikovna.cz>",
+      "subject": "Balík NR0000000001X už na Vás čeká",
+      "text": "Kód pro vyzvednutí: a1bb2c\nVyťukejte kód pro vyzvednutí na obrazovce."
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "carrier": "ceska-posta",
+      "trackingNumbers": [
+        "NR0000000001X"
+      ],
+      "pickupCode": "a1bb2c"
+    }
+  },
+  {
+    "name": "cs: tomorrow is the last day",
+    "email": {
+      "from": "Zásilkovna <info@zasilkovna.cz>",
+      "receivedAt": "2026-12-17T10:00:00Z",
+      "subject": "Poslední den uložení zásilky",
+      "text": "Zítra je poslední možnost vyzvednutí vaší objednávky."
+    },
+    "expect": {
+      "event": "pickup_reminder",
+      "deadline": "2026-12-18",
+      "deadlineText": "Zítra"
+    }
+  },
+  {
+    "name": "sk: tomorrow the storage ends",
+    "email": {
+      "from": "Packeta <info@packeta.sk>",
+      "receivedAt": "2026-11-24T08:00:00Z",
+      "subject": "Posledný deň uloženia zásielky",
+      "text": "Zajtra končí doba uloženia Vašej zásielky.\nHeslo pre vydanie zásielky 12ABC. ."
+    },
+    "expect": {
+      "event": "pickup_reminder",
+      "pickupCode": "12ABC",
+      "deadline": "2026-11-25"
+    }
+  },
+  {
+    "name": "cs: nobody was at home, so the parcel is ready elsewhere",
+    "email": {
+      "from": "Česká pošta <info@cpost.cz>",
+      "subject": "Zásilka je připravena k vyzvednutí",
+      "text": "Bohužel se nám nepodařilo zásilku doručit. Od této chvíle si ji můžete vyzvednout."
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "confidence": "high",
+      "needsReview": false
+    }
+  },
+  {
+    "name": "cs: moved to another pickup point and ready",
+    "email": {
+      "from": "DPD <info@dpd.cz>",
+      "subject": "Váš balík byl přesměrován na jiné výdejní místo",
+      "text": "Balík jsme z kapacitních důvodů doručili na jiné výdejní místo.\nBalík je připravený k vyzvednutí."
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "needsReview": false
+    }
+  },
+  {
+    "name": "cs: the carrier's own number needs no label, an order number is not one",
+    "email": {
+      "from": "DPD <info@dpd.cz>",
+      "subject": "Balíček DPD už je na cestě",
+      "text": "Balíček 00000000000201 vám vezeme.\nObjednávka 20261224000001"
+    },
+    "expect": {
+      "event": "in_transit",
+      "trackingNumbers": [
+        "00000000000201"
+      ]
+    }
+  },
+  {
+    "name": "cs: several parcels in one list",
+    "email": {
+      "from": "PPL <info@ppl.cz>",
+      "subject": "PPL – Převzetí Vaší zásilky",
+      "text": "Potvrzujeme příjem zásilky.\nČíslo zásilky:\n00000000001, 00000000002"
+    },
+    "expect": {
+      "event": "in_transit",
+      "carrier": "ppl",
+      "trackingNumbers": [
+        "00000000001",
+        "00000000002"
+      ],
+      "warnings": [
+        "multiple_tracking_numbers"
+      ]
+    }
+  },
+  {
+    "name": "cs: ready for the courier is not ready for the customer",
+    "email": {
+      "from": "Obchod <info@example.com>",
+      "subject": "Stav zásilky",
+      "text": "Objednávka byla připravena k odeslání a čeká na vyzvednutí kurýrem."
+    },
+    "expect": {
+      "event": "label_created"
+    }
+  },
+  {
+    "name": "cs: the recipient has it",
+    "email": {
+      "from": "Balíkovna <info@balikovna.cz>",
+      "subject": "Příjemce už má Váš Balík NR0000000002X",
+      "text": "Příjemce si vyzvedl Váš balík."
+    },
+    "expect": {
+      "event": "picked_up",
+      "carrier": "ceska-posta"
+    }
+  },
+  {
+    "name": "hu: forwarded by a marketplace, the name tells the carrier",
+    "email": {
+      "from": "FOXPOST (via Allegro) <abc@example.com>",
+      "subject": "Előértesítés",
+      "text": "A csomagot még nem adták át a FOXPOST részére."
+    },
+    "expect": {
+      "event": "label_created",
+      "carrier": "foxpost"
+    }
+  },
+  {
+    "name": "hu: going back",
+    "email": {
+      "from": "FOXPOST <info@foxpost.hu>",
+      "subject": "Csomagod beérkezett raktárunkba, visszaszállítását megkezdtük",
+      "text": "A csomagot a címzett nem vette át."
+    },
+    "expect": {
+      "event": "returned",
+      "carrier": "foxpost"
+    }
+  },
+  {
+    "name": "hu: not ready yet",
+    "email": {
+      "from": "Packeta <info@packeta.hu>",
+      "subject": "Átvettük a csomagot",
+      "text": "Kérjük, addig ne menjen az átvevőhelyre, mivel a csomagja még nem lesz átvehető."
+    },
+    "expect": {
+      "event": "in_transit",
+      "needsReview": false
+    }
+  },
+  {
+    "name": "hu: password",
+    "email": {
+      "from": "Packeta <info@packeta.hu>",
+      "subject": "A csomag készen áll átvételre",
+      "text": "Az átvételhez szükséges jelszó: AB1C2."
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "pickupCode": "AB1C2"
+    }
+  },
+  {
+    "name": "pl: day of the week between the label and the date",
+    "email": {
+      "from": "InPost <info@inpost.pl>",
+      "receivedAt": "2026-11-12T10:00:00Z",
+      "subject": "Paczka już na Ciebie czeka",
+      "text": "Kod odbioru\n123456\nDo kiedy masz czas na odbiór?\nSobota\n14.11 Godz.08:40"
+    },
+    "expect": {
+      "event": "pickup_ready",
+      "carrier": "inpost",
+      "pickupCode": "123456",
+      "deadline": "2026-11-14"
+    }
+  },
+  {
+    "name": "pl: not collected and going back",
+    "email": {
+      "from": "InPost <info@inpost.pl>",
+      "subject": "Upłynął termin odbioru paczki",
+      "text": "Paczka nie została odebrana, dlatego wraca do nadawcy.\nNumer paczki: 000000000000000000000001"
+    },
+    "expect": {
+      "event": "returned",
+      "trackingNumbers": [
+        "000000000000000000000001"
+      ]
+    }
+  },
+  {
+    "name": "en: collected by a carrier is not collected by the customer",
+    "email": {
+      "from": "Shop <info@example.com>",
+      "subject": "Order collected by the carrier",
+      "text": "Your package has been collected by our shipping partner."
+    },
+    "expect": {
+      "event": "in_transit",
+      "needsReview": false
+    }
+  }
+]

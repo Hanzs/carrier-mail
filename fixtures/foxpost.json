@@ -1,0 +1,22 @@
+[
+  {
+    "name": "hu: ready, own number and the partner's number",
+    "email": { "from": "FOXPOST <info@foxpost.hu>", "receivedAt": "2026-12-16T12:00:00Z", "subject": "Csomagod megérkezett!", "text": "Szia!\nA csomagod átvehető az automatából.\nCsomagszám: CLFOX000000000000001 (Z0000000011)\nAjtónyitó kód: 55120\nÁtveheted december 19-ig." },
+    "expect": { "event": "pickup_ready", "language": "hu", "carrier": "foxpost", "trackingNumbers": ["CLFOX000000000000001", "Z0000000011"], "pickupCode": "55120", "deadline": "2026-12-19", "needsReview": false }
+  },
+  {
+    "name": "hu: last day",
+    "email": { "from": "info@foxpost.hu", "subject": "Emlékeztető: a csomagod még mindig vár", "text": "Ne felejtsd el átvenni a CLFOX000000000000002 számú csomagot, ma van az utolsó nap az átvételre." },
+    "expect": { "event": "pickup_reminder", "carrier": "foxpost", "trackingNumbers": ["CLFOX000000000000002"] }
+  },
+  {
+    "name": "hu: picked up",
+    "email": { "from": "info@foxpost.hu", "subject": "Csomagküldés teljesült", "text": "Köszönjük, hogy átvetted a csomagodat. Csomagszám: CLFOX000000000000003" },
+    "expect": { "event": "picked_up", "carrier": "foxpost" }
+  },
+  {
+    "name": "hu: on the way",
+    "email": { "from": "info@foxpost.hu", "subject": "Úton van a csomagod", "text": "A CLFOX000000000000004 számú csomagot átvettük. Amint átvehető, küldjük a kódot." },
+    "expect": { "event": "in_transit", "pickupCode": null, "needsReview": false }
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "cs: ready at the post office",
+    "email": { "from": "Česká pošta <info@cpost.cz>", "receivedAt": "2026-12-01T07:00:00Z", "subject": "Balík RR 123 456 785 CZ je uložen na poště", "text": "Zásilka je připravena k vyzvednutí.\nPIN: 4821\nÚložní doba končí 8. prosince 2026." },
+    "expect": { "event": "pickup_ready", "carrier": "ceska-posta", "trackingNumbers": ["RR123456785CZ"], "pickupCode": "4821", "deadline": "2026-12-08" }
+  },
+  {
+    "name": "wrong check digit is not a tracking number",
+    "email": { "from": "info@cpost.cz", "subject": "Balík RR 123 456 784 CZ je na cestě", "text": "Děkujeme." },
+    "expect": { "event": "in_transit", "carrier": "ceska-posta", "trackingNumbers": [] }
+  },
+  {
+    "name": "cs: only a number of days",
+    "email": { "from": "info@cpost.cz", "subject": "Zásilka čeká na vyzvednutí", "text": "Úložní doba je 7 dní. Číslo zásilky: RR123456785CZ" },
+    "expect": { "event": "pickup_ready", "deadline": null, "deadlineText": "7 dní", "trackingNumbers": ["RR123456785CZ"] }
+  }
+]
