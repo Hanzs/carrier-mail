@@ -1,0 +1,30 @@
+name: Unknown sentence
+description: The library did not recognise an e-mail, or read it wrong
+labels: [phrase]
+body:
+  - type: markdown
+    attributes:
+      value: "**Do not paste a real e-mail.** Send one sentence and replace the tracking number, code and names."
+  - type: input
+    id: carrier
+    attributes: { label: Carrier, placeholder: Packeta }
+    validations: { required: true }
+  - type: dropdown
+    id: language
+    attributes: { label: Language, options: [Czech, Slovak, Polish, Hungarian, English, Other] }
+    validations: { required: true }
+  - type: textarea
+    id: sentence
+    attributes: { label: The sentence, description: One sentence, without personal data }
+    validations: { required: true }
+  - type: input
+    id: expected
+    attributes: { label: What it means, placeholder: Ready for pickup }
+    validations: { required: true }
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: There is no real name, address, tracking number or pickup code here
+          required: true
