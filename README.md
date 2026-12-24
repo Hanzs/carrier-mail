@@ -56,7 +56,7 @@ npm run build
 
 `dist/carrier-mail.js` is one plain file for places without npm. Paste it into a Code module and call `CarrierMail.parseShipmentEmail(…)`. You can also download it from the [latest release](https://github.com/Hanzs/carrier-mail/releases/latest).
 
-For n8n there is a ready workflow, `n8n-workflow.json`, in the same release. Import it, press Execute and replace the example e-mails with your IMAP or Gmail trigger. A test runs it in a real n8n after every change of the code.
+For n8n there is a [ready workflow](https://hanzs.github.io/carrier-mail/n8n-workflow.json). It watches a mailbox and sends the pickup code, deadline and place to Telegram, and tells you about parcels that go back. Import it, press Execute to try it with invented e-mails, then add your mailbox. A test runs it in a real n8n after every change of the code.
 
 ## Your own phrases
 
