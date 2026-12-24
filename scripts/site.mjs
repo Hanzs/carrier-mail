@@ -34,6 +34,7 @@ for (const lang of Object.keys(LANGUAGES)) {
 
 for (const file of ["style.css", "app.js", "contribute.js", "stamp.js", "share.png"]) if (existsSync(`site/${file}`)) copyFileSync(`site/${file}`, `_site/${file}`);
 copyFileSync("dist/carrier-mail.js", "_site/carrier-mail.js");
+copyFileSync("dist/n8n-workflow.json", "_site/n8n-workflow.json");
 
 // Invented e-mails from the tests. The page checks a new sentence against them before it goes to GitHub.
 const sentences = Object.keys(LANGUAGES).flatMap((lang) => json(`sentences/${lang}`));
