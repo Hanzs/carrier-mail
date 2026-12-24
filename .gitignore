@@ -2,3 +2,5 @@ node_modules/
 dist/
 *.eml
 private/
+src/data.generated.ts
+_site/
