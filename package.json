@@ -1,0 +1,25 @@
+{
+  "name": "carrier-mail",
+  "version": "0.1.0",
+  "description": "Reads parcel carrier e-mails in Czech, Slovak, Polish, Hungarian and English: status, tracking number, pickup code, deadline and pickup point. No AI, no network.",
+  "keywords": ["parcel", "tracking", "shipping", "email-parser", "packeta", "zasilkovna", "foxpost", "dpd", "ecommerce", "make", "n8n"],
+  "license": "MIT",
+  "author": "Hanzs",
+  "homepage": "https://github.com/Hanzs/carrier-mail#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/Hanzs/carrier-mail.git" },
+  "bugs": "https://github.com/Hanzs/carrier-mail/issues",
+  "type": "module",
+  "engines": { "node": ">=20.10" },
+  "exports": { ".": { "types": "./dist/src/index.d.ts", "default": "./dist/src/index.js" }, "./bundle": "./dist/carrier-mail.js" },
+  "types": "./dist/src/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && node scripts/bundle.mjs",
+    "check:bundle": "node test/bundle.check.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run check:bundle"
+  },
+  "devDependencies": { "esbuild": "^0.28.0", "typescript": "^7.0.0" }
+}
