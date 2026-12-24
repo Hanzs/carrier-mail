@@ -15,7 +15,7 @@ Použití, seznam stavů a omezení jsou v [anglickém README](../README.md).
 
 ## Použití v n8n
 
-Z [posledního vydání](https://github.com/Hanzs/carrier-mail/releases/latest) stáhni `n8n-workflow.json`, v n8n ho importuj a spusť. Potom nahraď ukázkové e-maily svým spouštěčem IMAP nebo Gmail.
+Stáhni [hotový postup](https://hanzs.github.io/carrier-mail/n8n-workflow.json), v n8n ho importuj a spusť na ukázkách. Potom přidej svou schránku a Telegram. Kód, termín a místo k vyzvednutí ti pak přijdou jako zpráva, stejně jako upozornění na balík, který se vrací.
 
 ## Použití v Make.com
 
