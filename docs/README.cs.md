@@ -37,4 +37,6 @@ Soubor nemá dvojité složené závorky, protože Make je vyhodnocuje i uvnitř
 
 ## Chybí věta nebo dopravce?
 
-Stačí doplnit řádek v `rules/cs.json` nebo soubor v `carriers/`. Postup je v [CONTRIBUTING.md](../CONTRIBUTING.md). Hlášení můžeš psát česky.
+Otevři [stránku](https://hanzs.github.io/carrier-mail/cs/#teach), vlož e-mail, označ slova, která říkají, co se stalo, a vyber jejich význam. Stránka odstraní čísla a adresy, ověří, že se nic jiného nerozbilo, a otevře GitHub s hotovým souborem. Programovat nemusíš.
+
+Kdo přidá větu, dostane na stránce známku se svým jménem. Celý postup, i pro nového dopravce, je v [CONTRIBUTING.md](../CONTRIBUTING.md). Psát můžeš česky.
